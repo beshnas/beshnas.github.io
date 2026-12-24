@@ -1,17 +1,22 @@
 name: Process business submission
+
 on:
   issues:
     types: [opened, edited, labeled]
+
 permissions:
   contents: write
   issues: write
   pull-requests: write
+
 jobs:
   prepare:
     if: contains(github.event.issue.labels.*.name, 'ثبت کسب‌وکار')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/github-script@v7
+      - name: Parse submission fields
+        id: fields
+        uses: actions/github-script@v7
         env:
           ISSUE_BODY: ${{ github.event.issue.body }}
           ISSUE_TITLE: ${{ github.event.issue.title }}
@@ -20,7 +25,8 @@ jobs:
           script: |
             const body = process.env.ISSUE_BODY || '';
             const field = (label) => {
-              const re = new RegExp(`###\\s+${label}\\s*\\n([\\s\\S]*?)(?=\\n###|$)`, 'i');
+              const escaped = label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+              const re = new RegExp(`###\\s+${escaped}\\s*\\n([\\s\\S]*?)(?=\\n###|$)`, 'i');
               const match = body.match(re);
               return match ? match[1].trim().replace(/^_No response_$/i, '') : '';
             };
@@ -31,23 +37,134 @@ jobs:
             const location = field('مختصات روی نقشه').split(',').map(value => value.trim());
             const description = field('توضیح کوتاه');
             const image = (field('تصویر مربعی').match(/https?:\/\/\S+/) || [''])[0].replace(/[)\]]+$/, '');
-            if (!name || !category || !phone || !address || location.length < 2 || !image) {
-              core.setFailed('اطلاعات لازم در Issue کامل نیست.');
+            const latitude = Number(location[0]);
+            const longitude = Number(location[1]);
+            if (!name || !category || !phone || !address || !Number.isFinite(latitude) || !Number.isFinite(longitude) || !image) {
+              core.setFailed('اطلاعات لازم در Issue کامل نیست یا تصویر معتبر پیدا نشد.');
+              return;
+            }
+            if (!/^https?:\/\//i.test(image)) {
+              core.setFailed('لینک تصویر معتبر نیست.');
               return;
             }
             const slug = `business-${context.issue.number}`;
             const branch = `business/issue-${context.issue.number}`;
-            const file = `---\nlayout: business\ntitle: ${JSON.stringify(name)}\nbusiness_slug: ${slug}\ncategory: ${JSON.stringify(category)}\nphone: ${JSON.stringify(phone)}\naddress: ${JSON.stringify(address)}\ndescription: ${JSON.stringify(description)}\nlatitude: ${Number(location[0])}\nlongitude: ${Number(location[1])}\nimage: ${JSON.stringify(image)}\nissue_number: ${context.issue.number}\n---\n`;
-            const base = await github.rest.repos.get({ owner: context.repo.owner, repo: context.repo.repo });
-            const ref = await github.rest.git.getRef({ owner: context.repo.owner, repo: context.repo.repo, ref: `heads/${base.data.default_branch}` });
-            try { await github.rest.git.getRef({ owner: context.repo.owner, repo: context.repo.repo, ref: `heads/${branch}` }); }
-            catch { await github.rest.git.createRef({ owner: context.repo.owner, repo: context.repo.repo, ref: `refs/heads/${branch}`, sha: ref.data.object.sha }); }
-            const path = `_businesses/${slug}.md`;
-            let sha;
-            try { sha = (await github.rest.repos.getContent({ owner: context.repo.owner, repo: context.repo.repo, path, ref: branch })).data.sha; } catch {}
-            await github.rest.repos.createOrUpdateFileContents({ owner: context.repo.owner, repo: context.repo.repo, path, branch, message: `Prepare business submission #${context.issue.number}`, content: Buffer.from(file).toString('base64'), ...(sha ? { sha } : {}) });
-            const open = await github.rest.pulls.list({ owner: context.repo.owner, repo: context.repo.repo, head: `${context.repo.owner}:${branch}`, state: 'open' });
+            const set = (key, value) => core.setOutput(key, value);
+            set('name', name); set('category', category); set('phone', phone);
+            set('address', address); set('description', description); set('image_url', image);
+            set('latitude', String(latitude)); set('longitude', String(longitude));
+            set('slug', slug); set('branch', branch);
+
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Create or update submission branch
+        env:
+          BRANCH: ${{ steps.fields.outputs.branch }}
+        run: |
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
+            git fetch origin "$BRANCH:$BRANCH"
+            git checkout "$BRANCH"
+          else
+            git checkout -b "$BRANCH"
+          fi
+
+      - name: Download and normalize image
+        env:
+          IMAGE_URL: ${{ steps.fields.outputs.image_url }}
+          SLUG: ${{ steps.fields.outputs.slug }}
+        run: |
+          mkdir -p assets/uploads
+          curl --location --fail --retry 3 --connect-timeout 15 --max-time 60 "$IMAGE_URL" --output /tmp/original-business-image
+          file /tmp/original-business-image
+          magick /tmp/original-business-image \
+            -auto-orient \
+            -resize '1200x1200^' \
+            -gravity center \
+            -crop 1200x1200+0+0 \
+            +repage \
+            -strip \
+            -interlace Plane \
+            -sampling-factor 4:2:0 \
+            -quality 86 \
+            "assets/uploads/${SLUG}.jpg"
+          identify "assets/uploads/${SLUG}.jpg"
+
+      - name: Write business page
+        env:
+          NAME: ${{ steps.fields.outputs.name }}
+          CATEGORY: ${{ steps.fields.outputs.category }}
+          PHONE: ${{ steps.fields.outputs.phone }}
+          ADDRESS: ${{ steps.fields.outputs.address }}
+          DESCRIPTION: ${{ steps.fields.outputs.description }}
+          LATITUDE: ${{ steps.fields.outputs.latitude }}
+          LONGITUDE: ${{ steps.fields.outputs.longitude }}
+          SLUG: ${{ steps.fields.outputs.slug }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          def q(value):
+              return json.dumps(value or '', ensure_ascii=False)
+
+          content = f'''---
+          layout: business
+          title: {q(os.environ["NAME"])}
+          business_slug: {q(os.environ["SLUG"])}
+          category: {q(os.environ["CATEGORY"])}
+          phone: {q(os.environ["PHONE"])}
+          address: {q(os.environ["ADDRESS"])}
+          description: {q(os.environ["DESCRIPTION"])}
+          latitude: {os.environ["LATITUDE"]}
+          longitude: {os.environ["LONGITUDE"]}
+          image: {q("/Beshenas/assets/uploads/" + os.environ["SLUG"] + ".jpg")}
+          issue_number: {os.environ["ISSUE_NUMBER"]}
+          ---
+          '''
+          # Remove indentation introduced by the Python heredoc.
+          content = '\n'.join(line.strip() if line.strip() == '---' else line[10:] if line.startswith('          ') else line for line in content.splitlines()) + '\n'
+          Path('_businesses').mkdir(exist_ok=True)
+          Path(f'_businesses/{os.environ["SLUG"]}.md').write_text(content, encoding='utf-8')
+          PY
+          sed -n '1,30p' "_businesses/${SLUG}.md"
+
+      - name: Commit normalized submission
+        env:
+          BRANCH: ${{ steps.fields.outputs.branch }}
+          SLUG: ${{ steps.fields.outputs.slug }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "assets/uploads/${SLUG}.jpg" "_businesses/${SLUG}.md"
+          git commit -m "Prepare business submission #${ISSUE_NUMBER}" || echo "No changes to commit"
+          git push origin "$BRANCH"
+
+      - name: Open or update pull request
+        uses: actions/github-script@v7
+        env:
+          NAME: ${{ steps.fields.outputs.name }}
+          BRANCH: ${{ steps.fields.outputs.branch }}
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const { owner, repo } = context.repo;
+            const open = await github.rest.pulls.list({ owner, repo, head: `${owner}:${process.env.BRANCH}`, state: 'open' });
             if (!open.data.length) {
-              const pr = await github.rest.pulls.create({ owner: context.repo.owner, repo: context.repo.repo, title: `ثبت کسب‌وکار: ${name}`, head: branch, base: base.data.default_branch, body: `این Pull Request از Issue #${context.issue.number} ساخته شده است.\n\nپس از بررسی اطلاعات و تصویر، آن را Merge کنید تا روی سایت منتشر شود.` });
-              await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo, issue_number: context.issue.number, body: `Pull Request بررسی ساخته شد: #${pr.data.number}` });
+              const base = await github.rest.repos.get({ owner, repo });
+              const pr = await github.rest.pulls.create({
+                owner,
+                repo,
+                title: `ثبت کسب‌وکار: ${process.env.NAME}`,
+                head: process.env.BRANCH,
+                base: base.data.default_branch,
+                body: `این Pull Request از Issue #${context.issue.number} ساخته شده است.\n\nتصویر به‌صورت خودکار به مربع ۱۲۰۰×۱۲۰۰ تبدیل و در مسیر assets/uploads ذخیره شده است. پس از بررسی اطلاعات، آن را Merge کنید تا روی سایت منتشر شود.`
+              });
+              await github.rest.issues.createComment({ owner, repo, issue_number: context.issue.number, body: `Pull Request بررسی ساخته شد: #${pr.data.number}\n\nتصویر ارسال‌شده به‌صورت خودکار استانداردسازی شد.` });
             }
