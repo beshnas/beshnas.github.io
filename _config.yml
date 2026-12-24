@@ -12,6 +12,8 @@ collections:
 exclude:
   - Gemfile
   - Gemfile.lock
+  - vendor
+  - .bundle
   - scripts
   - README.md
   - node_modules

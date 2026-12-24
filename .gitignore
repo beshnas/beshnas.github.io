@@ -5,6 +5,11 @@
 # Build outputs
 dist/
 build/
+_site/
+.sass-cache/
+.jekyll-metadata
+vendor/bundle/
+.bundle/
 *.dist
 
 # Environment variables
