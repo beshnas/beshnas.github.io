@@ -1,0 +1,1 @@
+{"routes":[{"path":"/","title":"خانه و کشف کسب‌وکارها"},{"path":"/submit","title":"ثبت کسب‌وکار"},{"path":"/business/:slug","title":"جزئیات کسب‌وکار"},{"path":"/admin","title":"صف بررسی مدیر"}]}

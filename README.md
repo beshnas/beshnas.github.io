@@ -1,14 +1,27 @@
-# بشناس | معرفی کسب‌وکارهای محلی
+# بشناس | معرفی و کشف کسب‌وکارهای محلی
 
-React / Express / tRPC / Drizzle starter, adapted from the Sandbox web-db-user template.
+بشناس یک سامانه فارسی، مستقل و کاربرمحور برای معرفی کسب‌وکارهای محلی است. کاربران بدون ثبت‌نام می‌توانند نام، حوزه فعالیت، تماس، آدرس، تصویر مربعی و موقعیت کسب‌وکارشان را ارسال کنند. هر ارسال پیش از انتشار وارد صف بررسی مدیر می‌شود.
 
-- `pnpm dev`: development server; honors `PORT` (default 3000).
-- `pnpm build` / `pnpm start`: build and serve `dist/index.js` and `dist/public/`.
-- `pnpm db:migrate`: apply checked-in migrations. `pnpm db:push`: generate and apply new schema changes.
-- `pnpm check` / `pnpm test`: types and application tests.
+## قابلیت‌ها
 
-Start with the Webdev skill's default-template guide. Platform login, storage, payments and service contracts live in its shared references; read the relevant capability before extending its helper.
+- خانه‌ی کشف با جست‌وجو و فیلتر حوزه فعالیت.
+- رتبه‌بندی مثبت و منفی دوره‌ای؛ آغاز هر دوره پنج‌شنبه ساعت ۱۲ ظهر به وقت `Asia/Tehran` است.
+- صفحه جزئیات هر کسب‌وکار با تصویر، تماس، آدرس، نقشه و رأی‌دهی.
+- رأی‌دهی بدون ثبت‌نام با شناسه ناشناس مرورگر و جلوگیری از رأی تکراری در هر دوره.
+- پنل مدیر برای تأیید یا رد ارسال‌های جدید با دلیل رد.
+- طراحی کامل RTL، واکنش‌گرا و مناسب استفاده موبایل.
 
-`server/_core/publicConfig.ts` exposes only named public runtime values. Private keys stay server-side. The platform serves managed `/manus-storage/` assets; the application does not register a second proxy.
+## اجرای محلی
 
-Platform configuration is readable and editable through `webdev.config`. Default settings are initial values, not enforced constraints. The agent may modify the files, commands and configuration or follow the flexible guide for another stack.
+```bash
+pnpm dev
+pnpm check
+pnpm test
+pnpm build
+```
+
+برای اعمال migrationهای ثبت‌شده از `pnpm db:migrate` و برای تولید و اعمال تغییرات schema از `pnpm db:push` استفاده کنید. اتصال دیتابیس از `DATABASE_URL` خوانده می‌شود و تصاویر عمومی در فضای ذخیره‌سازی مدیریت‌شده قرار می‌گیرند.
+
+## مسیرهای اصلی
+
+`/` خانه، `/submit` ثبت کسب‌وکار، `/business/:slug` جزئیات و `/admin` صف بررسی مدیر است. نیازمندی‌ها در `requirements.md` و تصمیم‌های معماری و طراحی در `architecture.md` ثبت شده‌اند.
