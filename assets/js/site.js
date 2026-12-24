@@ -8,13 +8,14 @@
   const menuToggle = document.querySelector('.menu-toggle');
   const nav = document.querySelector('#main-nav');
   let category = 'all';
+  const normalize = value => String(value || '').normalize('NFKC').replace(/[يى]/g, 'ی').replace(/[ك]/g, 'ک').replace(/[‌‏ً-ٟ]/g, '').replace(/[۰-۹]/g, digit => '۰۱۲۳۴۵۶۷۸۹'.indexOf(digit)).toLocaleLowerCase('fa').trim();
 
   const render = () => {
-    const query = (search?.value || '').trim().toLocaleLowerCase('fa');
+    const query = normalize(search?.value);
     let visible = 0;
     cards.forEach(card => {
-      const matchesText = !query || card.dataset.name.toLocaleLowerCase('fa').includes(query);
-      const matchesCategory = category === 'all' || card.dataset.category === category;
+      const matchesText = !query || normalize(card.dataset.name).includes(query);
+      const matchesCategory = category === 'all' || normalize(card.dataset.category) === normalize(category);
       const show = matchesText && matchesCategory;
       card.hidden = !show;
       if (show) visible += 1;
@@ -31,11 +32,22 @@
     filters.forEach(item => item.classList.toggle('active', item === button));
     render();
   }));
+  const closeMenu = () => {
+    if (!menuToggle || !nav) return;
+    menuToggle.setAttribute('aria-expanded', 'false');
+    nav.classList.remove('is-open');
+  };
   menuToggle?.addEventListener('click', () => {
     const open = menuToggle.getAttribute('aria-expanded') === 'true';
     menuToggle.setAttribute('aria-expanded', String(!open));
     nav?.classList.toggle('is-open', !open);
   });
+  nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+  document.addEventListener('click', event => {
+    if (nav?.classList.contains('is-open') && !nav.contains(event.target) && !menuToggle?.contains(event.target)) closeMenu();
+  });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
+  window.addEventListener('resize', () => { if (window.innerWidth > 800) closeMenu(); });
 
   const input = document.querySelector('#crop-input');
   const stage = document.querySelector('#crop-stage');
