@@ -4,6 +4,15 @@ title: ثبت کسب‌وکار
 ---
 <main class="shell page-space narrow">
   <div class="submit-intro"><span class="eyebrow">ثبت در کمتر از چند دقیقه</span><h1>کسب‌وکارت را به نقشه محله اضافه کن.</h1><p>اگر یک کسب‌وکار واقعی و ارزشمند می‌شناسی، آن را معرفی کن تا پس از بررسی در فهرست بشناس دیده شود.</p><a class="button button-accent" href="https://github.com/shahabsystem/Beshenas/issues/new?template=business.yml&labels=%D8%AB%D8%A8%D8%AA-%DA%A9%D8%B3%D8%A8%E2%80%8C%D9%88%DA%A9%D8%A7%D8%B1" target="_blank" rel="noopener">باز کردن فرم ثبت در GitHub <span>↗</span></a></div>
-  <div class="steps"><div class="step"><span>۰۱</span><div><h3>اطلاعات را وارد کن</h3><p>نام، حوزه فعالیت، تلفن، آدرس، مختصات و یک تصویر مربعی را آماده کن.</p></div></div><div class="step"><span>۰۲</span><div><h3>بررسی توسط مدیر</h3><p>ارسال تو در GitHub بررسی می‌شود تا اطلاعات دقیق و قابل اعتماد بماند.</p></div></div><div class="step"><span>۰۳</span><div><h3>نمایش در بشناس</h3><p>پس از تأیید و ادغام، صفحه کسب‌وکار در فهرست عمومی منتشر می‌شود.</p></div></div></div>
-  <div class="rules"><span class="eyebrow">راهنمای ارسال</span><h2>قبل از ارسال</h2><p>اطلاعات باید واقعی و قابل بررسی باشد. تصویر باید متعلق به همان کسب‌وکار و ترجیحاً مربعی باشد. برای ثبت Issue و رأی‌دادن، ورود به حساب GitHub لازم است؛ حساب جداگانه‌ای در بشناس نیاز نیست.</p></div>
+
+  <section class="crop-tool" aria-labelledby="crop-title">
+    <div class="crop-tool-head"><div><span class="eyebrow">تصویر استاندارد کسب‌وکار</span><h2 id="crop-title">قبل از ارسال، تصویرت را آماده کن</h2><p>تصویر را انتخاب کن، سوژه را داخل قاب مربعی قرار بده و خروجی یکدست ۱۲۰۰×۱۲۰۰ را دانلود کن.</p></div><span class="crop-size">۱۲۰۰ × ۱۲۰۰</span></div>
+    <label class="file-picker"><input id="crop-input" type="file" accept="image/jpeg,image/png,image/webp"><span class="file-picker-icon">＋</span><span><b>انتخاب تصویر</b><small>JPG، PNG یا WebP · حداکثر ۱۰ مگابایت</small></span></label>
+    <div id="crop-stage" class="crop-stage" hidden><canvas id="crop-canvas" width="1200" height="1200" aria-label="پیش‌نمایش تصویر مربعی"></canvas><div class="crop-hint">برای جابه‌جایی بکش · برای زوم از اسلایدر استفاده کن</div></div>
+    <div id="crop-controls" class="crop-controls" hidden><label for="crop-zoom">بزرگ‌نمایی <input id="crop-zoom" type="range" min="1" max="3" value="1" step="0.01"></label><button id="crop-download" class="button button-dark" type="button">دانلود تصویر آماده <span>↓</span></button></div>
+    <p id="crop-status" class="crop-status" role="status">هنوز تصویری انتخاب نشده است.</p>
+  </section>
+
+  <div class="steps"><div class="step"><span>۰۱</span><div><h3>اطلاعات را وارد کن</h3><p>نام، حوزه فعالیت، تلفن، آدرس، مختصات و تصویر مربعی آماده‌شده را وارد کن.</p></div></div><div class="step"><span>۰۲</span><div><h3>بررسی توسط مدیر</h3><p>ارسال تو در GitHub بررسی می‌شود تا اطلاعات دقیق و قابل اعتماد بماند.</p></div></div><div class="step"><span>۰۳</span><div><h3>نمایش در بشناس</h3><p>پس از تأیید و ادغام، صفحه کسب‌وکار در فهرست عمومی منتشر می‌شود.</p></div></div></div>
+  <div class="rules"><span class="eyebrow">راهنمای ارسال</span><h2>قبل از ارسال</h2><p>اطلاعات باید واقعی و قابل بررسی باشد. تصویر آماده‌شده را دانلود و سپس در بخش «تصویر مربعی» فرم GitHub بارگذاری کن. برای ثبت Issue و رأی‌دادن، ورود به حساب GitHub لازم است؛ حساب جداگانه‌ای در بشناس نیاز نیست.</p></div>
 </main>

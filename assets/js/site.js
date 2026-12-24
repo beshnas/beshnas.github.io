@@ -36,4 +36,55 @@
     menuToggle.setAttribute('aria-expanded', String(!open));
     nav?.classList.toggle('is-open', !open);
   });
+
+  const input = document.querySelector('#crop-input');
+  const stage = document.querySelector('#crop-stage');
+  const canvas = document.querySelector('#crop-canvas');
+  const controls = document.querySelector('#crop-controls');
+  const zoomInput = document.querySelector('#crop-zoom');
+  const download = document.querySelector('#crop-download');
+  const cropStatus = document.querySelector('#crop-status');
+  const ctx = canvas?.getContext('2d');
+  let image = null;
+  let scale = 1;
+  let offsetX = 0;
+  let offsetY = 0;
+  let dragging = false;
+  let startX = 0;
+  let startY = 0;
+
+  const drawCrop = () => {
+    if (!ctx || !image) return;
+    const side = Math.min(image.naturalWidth, image.naturalHeight);
+    const base = 1200 / side;
+    const drawScale = base * scale;
+    const width = image.naturalWidth * drawScale;
+    const height = image.naturalHeight * drawScale;
+    const x = (1200 - width) / 2 + offsetX;
+    const y = (1200 - height) / 2 + offsetY;
+    ctx.clearRect(0, 0, 1200, 1200);
+    ctx.fillStyle = '#e7f2e9';
+    ctx.fillRect(0, 0, 1200, 1200);
+    ctx.drawImage(image, x, y, width, height);
+  };
+
+  const resetCrop = () => { scale = 1; offsetX = 0; offsetY = 0; if (zoomInput) zoomInput.value = '1'; drawCrop(); };
+  input?.addEventListener('change', () => {
+    const file = input.files?.[0];
+    if (!file) return;
+    if (file.size > 10 * 1024 * 1024) { cropStatus.textContent = 'حجم تصویر نباید بیشتر از ۱۰ مگابایت باشد.'; input.value = ''; return; }
+    if (!file.type.startsWith('image/')) { cropStatus.textContent = 'لطفاً یک فایل تصویری معتبر انتخاب کن.'; return; }
+    const url = URL.createObjectURL(file);
+    image = new Image();
+    image.onload = () => { stage.hidden = false; controls.hidden = false; cropStatus.textContent = 'تصویر آماده است؛ قاب را تنظیم و دانلود کن.'; resetCrop(); URL.revokeObjectURL(url); };
+    image.onerror = () => { cropStatus.textContent = 'خواندن تصویر ممکن نشد.'; URL.revokeObjectURL(url); };
+    image.src = url;
+  });
+  zoomInput?.addEventListener('input', () => { scale = Number(zoomInput.value); drawCrop(); });
+  const pointerPosition = event => { const rect = canvas.getBoundingClientRect(); return { x: (event.clientX - rect.left) * (1200 / rect.width), y: (event.clientY - rect.top) * (1200 / rect.height) }; };
+  canvas?.addEventListener('pointerdown', event => { if (!image) return; dragging = true; canvas.setPointerCapture(event.pointerId); const p = pointerPosition(event); startX = p.x - offsetX; startY = p.y - offsetY; canvas.classList.add('is-dragging'); });
+  canvas?.addEventListener('pointermove', event => { if (!dragging) return; const p = pointerPosition(event); offsetX = p.x - startX; offsetY = p.y - startY; drawCrop(); });
+  canvas?.addEventListener('pointerup', () => { dragging = false; canvas.classList.remove('is-dragging'); });
+  canvas?.addEventListener('pointercancel', () => { dragging = false; canvas.classList.remove('is-dragging'); });
+  download?.addEventListener('click', () => { if (!image) return; canvas.toBlob(blob => { const link = document.createElement('a'); link.download = 'beshenas-business-image.jpg'; link.href = URL.createObjectURL(blob); link.click(); URL.revokeObjectURL(link.href); cropStatus.textContent = 'تصویر آماده دانلود شد؛ حالا آن را در فرم GitHub بارگذاری کن.'; }, 'image/jpeg', .88); });
 })();
