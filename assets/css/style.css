@@ -16,3 +16,8 @@ html,body{max-width:100%;overflow-x:hidden}.site-header{z-index:50}.nav-wrap{pos
 .directory-card-main{display:block}.directory-image{position:relative;overflow:hidden}.directory-image img{display:block}.quick-rating{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:5px;padding:5px 6px;border-radius:12px;background:rgba(16,35,63,.88);color:#fff;box-shadow:0 6px 16px rgba(16,35,63,.2);direction:rtl}.quick-rating>span{font-size:9px;font-weight:800;margin:0 3px}.quick-vote{display:grid;place-items:center;min-width:29px;height:27px;border-radius:8px;color:#10233f;background:#d8f36a;font-size:12px;font-weight:900;transition:.18s}.quick-vote:hover{transform:translateY(-2px);filter:brightness(1.08)}.quick-vote-negative{background:#ff8064;color:#fff}.directory-card-main:focus-visible{outline:3px solid var(--lime);outline-offset:-3px}.directory-card:has(.quick-rating):hover{transform:translateY(-5px);box-shadow:var(--shadow)}
 @media(max-width:540px){.quick-rating{right:7px;bottom:7px}.quick-rating>span{font-size:8px}.quick-vote{min-width:27px;height:25px}}
 .quick-rating{top:10px;bottom:auto}
+
+/* Persian typography: Vazir */
+@font-face{font-family:'Vazir';src:url('https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/Vazir.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'Vazir';src:url('https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/Vazir-Bold.woff2') format('woff2');font-style:normal;font-weight:700 900;font-display:swap}
+html,body,button,input,textarea,select{font-family:'Vazir',Tahoma,'Segoe UI',sans-serif}
