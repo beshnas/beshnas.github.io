@@ -3,30 +3,6 @@ layout: default
 ---
 <main class="shell page-space">
   <a class="back-link" href="{{ '/' | relative_url }}">← بازگشت به فهرست</a>
-  <article class="business-detail">
-    <div class="business-cover"><img src="{{ page.image | default: '/assets/placeholder-business.svg' }}" alt="{{ page.title }}"></div>
-    <div class="business-copy">
-      <span class="eyebrow">{{ page.category }}</span>
-      <h1>{{ page.title }}</h1>
-      <p class="detail-description">{{ page.description }}</p>
-      <div class="detail-list">
-        <a href="tel:{{ page.phone }}"><span>تلفن</span><b dir="ltr">{{ page.phone }}</b></a>
-        <div><span>آدرس</span><b>{{ page.address }}</b></div>
-      </div>
-      <div class="vote-card">
-        <div><small>امتیاز این هفته</small><strong>{{ site.data.weekly_votes.period }}</strong></div>
-        <div class="vote-counts"><span class="positive">+ {{ page.weekly_positive | default: 0 }}</span><span class="negative">− {{ page.weekly_negative | default: 0 }}</span></div>
-      </div>
-      {% if page.issue_number %}
-      <div class="github-vote">
-        <p>برای رأی مثبت یا منفی، وارد Issue این کسب‌وکار شوید و Reaction مناسب را انتخاب کنید. هر کاربر در هر دوره فقط یک Reaction از هر نوع دارد.</p>
-        <a class="button button-dark" href="https://github.com/shahabsystem/Beshenas/issues/{{ page.issue_number }}" target="_blank" rel="noopener">رأی دادن در GitHub ↗</a>
-      </div>
-      {% endif %}
-    </div>
-  </article>
-  <section class="map-card">
-    <div><span class="eyebrow">مکان</span><h2>روی نقشه ببین</h2><p>{{ page.address }}</p></div>
-    {% if page.latitude and page.longitude %}<iframe title="موقعیت {{ page.title }}" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox={{ page.longitude | minus: 0.04 }},{{ page.latitude | minus: 0.03 }},{{ page.longitude | plus: 0.04 }},{{ page.latitude | plus: 0.03 }}&layer=mapnik&marker={{ page.latitude }},{{ page.longitude }}"></iframe>{% else %}<div class="map-placeholder">مختصات این کسب‌وکار هنوز ثبت نشده است.</div>{% endif %}
-  </section>
+  <article class="business-detail"><div class="business-cover"><img src="{{ page.image | default: '/assets/placeholder-business.svg' }}" alt="{{ page.title }}"></div><div class="business-copy"><span class="eyebrow">{{ page.category }}</span><h1>{{ page.title }}</h1><p class="detail-description">{{ page.description }}</p><div class="detail-list"><a href="tel:{{ page.phone }}"><span>تلفن تماس</span><b dir="ltr">{{ page.phone }}</b><i>↗</i></a><div><span>آدرس</span><b>{{ page.address }}</b></div></div><div class="vote-card"><div><small>امتیاز این هفته</small><strong>{{ site.data.weekly_votes.period | default: 'دوره جاری' }}</strong></div><div class="vote-counts"><span class="positive">+ {{ page.weekly_positive | default: 0 }}</span><span class="negative">− {{ page.weekly_negative | default: 0 }}</span></div></div>{% if page.issue_number %}<div class="github-vote"><p>تجربه‌ات را با جامعه به اشتراک بگذار. برای رأی مثبت یا منفی، وارد Issue این کسب‌وکار شو و Reaction مناسب را انتخاب کن.</p><a class="button button-dark" href="https://github.com/shahabsystem/Beshenas/issues/{{ page.issue_number }}" target="_blank" rel="noopener">ثبت نظر در GitHub ↗</a></div>{% endif %}</div></article>
+  <section class="map-card"><div><span class="eyebrow">موقعیت</span><h2>روی نقشه ببین</h2><p>{{ page.address }}</p></div>{% if page.latitude and page.longitude %}<iframe title="موقعیت {{ page.title }}" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox={{ page.longitude | minus: 0.04 }},{{ page.latitude | minus: 0.03 }},{{ page.longitude | plus: 0.04 }},{{ page.latitude | plus: 0.03 }}&layer=mapnik&marker={{ page.latitude }},{{ page.longitude }}"></iframe>{% else %}<div class="map-placeholder">مختصات این کسب‌وکار هنوز ثبت نشده است.</div>{% endif %}</section>
 </main>

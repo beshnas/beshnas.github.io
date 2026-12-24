@@ -4,23 +4,33 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.name }}</title>
-  <meta name="description" content="بشناس؛ دفترچه زنده برای معرفی و کشف کسب‌وکارهای واقعی.">
+  <meta name="description" content="بشناس؛ راهنمای شفاف و زنده برای کشف کسب‌وکارهای محلی.">
+  <meta name="theme-color" content="#10233f">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   {% seo %}
 </head>
 <body>
   <header class="site-header">
     <div class="shell nav-wrap">
-      <a class="brand" href="{{ '/' | relative_url }}"><span class="brand-mark">⌖</span><span>بشناس</span></a>
-      <nav class="nav-links">
+      <a class="brand" href="{{ '/' | relative_url }}" aria-label="صفحه اصلی بشناس">
+        <span class="brand-mark" aria-hidden="true">⌖</span>
+        <span><b>بشناس</b><small>راهنمای محله</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">منو</button>
+      <nav id="main-nav" class="nav-links" aria-label="ناوبری اصلی">
         <a href="{{ '/' | relative_url }}">کشف کسب‌وکارها</a>
         <a href="{{ '/submit/' | relative_url }}">ثبت کسب‌وکار</a>
-        <a href="{{ site.github.repository_url | default: 'https://github.com/shahabsystem/Beshenas' }}/issues">GitHub</a>
+        <a href="{{ site.github.repository_url | default: 'https://github.com/shahabsystem/Beshenas' }}/issues" target="_blank" rel="noopener">جامعه در GitHub ↗</a>
       </nav>
     </div>
   </header>
   {{ content }}
-  <footer class="site-footer"><div class="shell"><strong>بشناس</strong>؛ همه‌چیز شفاف، متن‌باز و در گیت‌هاب.<span>دوره امتیاز: پنج‌شنبه تا پنج‌شنبه</span></div></footer>
+  <footer class="site-footer">
+    <div class="shell footer-grid">
+      <div><strong>بشناس</strong><p>انتخاب بهتر، با شناخت بیشتر.</p></div>
+      <div><span>متن‌باز و جامعه‌محور</span><span>امتیازها هر پنج‌شنبه تازه می‌شوند</span></div>
+    </div>
+  </footer>
   <script src="{{ '/assets/js/site.js' | relative_url }}"></script>
 </body>
 </html>
