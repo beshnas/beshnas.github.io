@@ -27,7 +27,7 @@
   {{ content }}
   <aside id="floating-ad" class="floating-ad" aria-label="تبلیغات" hidden>
     <button id="floating-ad-close" class="floating-ad-close" type="button" aria-label="بستن تبلیغ">×</button>
-    <iframe id="floating-ad-frame" title="تبلیغ تایمگو" scrolling="no" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <iframe id="floating-ad-frame" data-banner-url="{{ '/assets/banner.html' | relative_url }}" title="تبلیغ تایمگو" scrolling="no" referrerpolicy="strict-origin-when-cross-origin"></iframe>
   </aside>
   <footer class="site-footer">
     <div class="shell footer-grid">

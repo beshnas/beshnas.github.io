@@ -91,7 +91,7 @@
   const floatingAd = document.querySelector('#floating-ad');
   const floatingAdFrame = document.querySelector('#floating-ad-frame');
   const floatingAdClose = document.querySelector('#floating-ad-close');
-  const bannerUrl = 'https://raw.githubusercontent.com/shahabsystem/Timegoo/refs/heads/main/banner.html';
+  const bannerUrl = floatingAdFrame?.dataset.bannerUrl || 'https://raw.githubusercontent.com/shahabsystem/Timegoo/refs/heads/main/banner.html';
   let hideAdTimer;
   const hideAd = () => {
     if (!floatingAd) return;

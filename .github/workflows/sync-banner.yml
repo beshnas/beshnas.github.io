@@ -1,0 +1,36 @@
+name: Sync advertisement banner
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3 * * *'
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Download latest banner source
+        run: curl --location --fail --retry 4 --connect-timeout 15 --max-time 60 https://raw.githubusercontent.com/shahabsystem/Timegoo/refs/heads/main/banner.html --output /tmp/banner.html
+
+      - name: Keep the local banner wrapper safe
+        run: |
+          grep -q 'https://4ul.ir/ads/index.html' /tmp/banner.html
+          cp /tmp/banner.html assets/banner.html
+
+      - name: Commit updated banner when changed
+        run: |
+          if git diff --quiet -- assets/banner.html; then
+            echo 'Banner is already up to date.'
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/banner.html
+          git commit -m "Sync advertisement banner"
+          git push
