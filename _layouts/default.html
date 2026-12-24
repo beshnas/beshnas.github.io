@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.name }}</title>
+  <meta name="description" content="بشناس؛ دفترچه زنده برای معرفی و کشف کسب‌وکارهای واقعی.">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  {% seo %}
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell nav-wrap">
+      <a class="brand" href="{{ '/' | relative_url }}"><span class="brand-mark">⌖</span><span>بشناس</span></a>
+      <nav class="nav-links">
+        <a href="{{ '/' | relative_url }}">کشف کسب‌وکارها</a>
+        <a href="{{ '/submit/' | relative_url }}">ثبت کسب‌وکار</a>
+        <a href="{{ site.github.repository_url | default: 'https://github.com/shahabsystem/Beshenas' }}/issues">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  {{ content }}
+  <footer class="site-footer"><div class="shell"><strong>بشناس</strong>؛ همه‌چیز شفاف، متن‌باز و در گیت‌هاب.<span>دوره امتیاز: پنج‌شنبه تا پنج‌شنبه</span></div></footer>
+  <script src="{{ '/assets/js/site.js' | relative_url }}"></script>
+</body>
+</html>

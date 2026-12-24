@@ -1,0 +1,70 @@
+name: معرفی کسب‌وکار
+description: معرفی یک کسب‌وکار واقعی برای بررسی و انتشار در بشناس
+title: "[کسب‌وکار] "
+labels:
+  - ثبت کسب‌وکار
+body:
+  - type: markdown
+    attributes:
+      value: |
+        اطلاعات را دقیق و واقعی وارد کنید. این ارسال قبل از انتشار توسط مدیر بررسی می‌شود.
+  - type: input
+    id: name
+    attributes:
+      label: نام کسب‌وکار
+      placeholder: مثلاً کافه کوچه
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: حوزه فعالیت
+      options:
+        - خوراک و نوشیدنی
+        - خدمات
+        - فروشگاهی
+        - سلامت و زیبایی
+        - آموزش
+        - فناوری
+        - خانه و ساختمان
+        - سایر
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: شماره تماس
+    validations:
+      required: true
+  - type: textarea
+    id: address
+    attributes:
+      label: آدرس کامل
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: مختصات روی نقشه
+      description: به شکل latitude, longitude؛ مثلاً 35.6892, 51.3890
+      placeholder: 35.6892, 51.3890
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: توضیح کوتاه
+  - type: textarea
+    id: image
+    attributes:
+      label: تصویر مربعی
+      description: تصویر را در این بخش بکشید و رها کنید یا Markdown تصویر را وارد کنید.
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: تأیید
+      options:
+        - label: اطلاعات این کسب‌وکار واقعی است و اجازه استفاده از تصویر را دارم.
+          required: true

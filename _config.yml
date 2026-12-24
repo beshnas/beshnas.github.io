@@ -1,0 +1,21 @@
+name: بشناس
+url: https://shahabsystem.github.io
+baseurl: /Beshenas
+lang: fa
+dir: rtl
+markdown: kramdown
+permalink: /:title/
+collections:
+  businesses:
+    output: true
+    permalink: /business/:path/
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - scripts
+  - README.md
+  - node_modules
+  - package-lock.json
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap

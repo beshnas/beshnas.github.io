@@ -1,0 +1,31 @@
+name: Refresh weekly votes
+on:
+  schedule:
+    - cron: '30 8 * * 4'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '_businesses/**'
+      - 'scripts/sync-weekly-votes.mjs'
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/sync-weekly-votes.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+      - name: Commit weekly data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/weekly_votes.json
+          git diff --cached --quiet || git commit -m "Refresh weekly business votes"
+          git push
