@@ -1,6 +1,7 @@
 ---
 layout: business
 title: "هتل شبستان"
+issue_number: 20
 business_slug: "shabestan-hotel-rasht"
 city: "رشت"
 category: "هتل و خدمات اقامتی"

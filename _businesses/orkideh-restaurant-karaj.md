@@ -1,6 +1,7 @@
 ---
 layout: business
 title: "کافه‌رستوران ارکیده، شعبه جاده چالوس"
+issue_number: 16
 business_slug: "orkideh-restaurant-karaj"
 city: "کرج"
 category: "رستوران ایرانی و کافه"

@@ -1,6 +1,7 @@
 ---
 layout: business
 title: "کاخ گلستان"
+issue_number: 6
 business_slug: "golestan-palace"
 city: "تهران"
 category: "میراث جهانی، موزه و جاذبه تاریخی"

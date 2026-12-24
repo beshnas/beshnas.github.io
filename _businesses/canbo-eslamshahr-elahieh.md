@@ -1,6 +1,7 @@
 ---
 layout: business
 title: "فروشگاه جانبو اسلامشهر، شهرک الهیه"
+issue_number: 3
 business_slug: "canbo-eslamshahr-elahieh"
 city: "اسلامشهر"
 category: "فروشگاه زنجیره‌ای"

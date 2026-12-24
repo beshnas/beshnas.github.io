@@ -1,6 +1,7 @@
 ---
 layout: business
 title: "شرکت پاداش برادر"
+issue_number: 17
 business_slug: "padesh-bradar"
 city: "نامشخص"
 category: "شرکت و کسب‌وکار"

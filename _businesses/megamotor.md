@@ -1,6 +1,7 @@
 ---
 layout: business
 title: "شرکت تولیدی موتور، گیربکس و اکسل مگاموتور"
+issue_number: 11
 business_slug: "megamotor"
 city: "تهران"
 category: "صنعت خودرو و قوای محرکه"

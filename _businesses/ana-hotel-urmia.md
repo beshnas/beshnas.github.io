@@ -1,6 +1,7 @@
 ---
 layout: business
 title: "هتل آنا ارومیه"
+issue_number: 1
 business_slug: "ana-hotel-urmia"
 city: "ارومیه"
 category: "هتل و اقامت"

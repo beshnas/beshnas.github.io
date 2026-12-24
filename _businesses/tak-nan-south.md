@@ -1,6 +1,7 @@
 ---
 layout: business
 title: "شرکت صنایع غذایی تک نان جنوب"
+issue_number: 24
 business_slug: "tak-nan-south"
 city: "تهران"
 category: "صنایع غذایی و نان"

@@ -1,6 +1,7 @@
 ---
 layout: business
 title: "مجتمع رستورانی هفت‌خوان"
+issue_number: 7
 business_slug: "haft-khan-shiraz"
 city: "شیراز"
 category: "مجتمع رستورانی و کافه"

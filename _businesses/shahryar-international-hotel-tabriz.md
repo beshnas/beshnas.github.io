@@ -1,6 +1,7 @@
 ---
 layout: business
 title: "هتل بین‌المللی شهریار"
+issue_number: 22
 business_slug: "shahryar-international-hotel-tabriz"
 city: "تبریز"
 category: "هتل و اقامت"

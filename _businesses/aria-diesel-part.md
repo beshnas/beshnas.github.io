@@ -1,6 +1,7 @@
 ---
 layout: business
 title: "شرکت آریا دیزل پارت"
+issue_number: 2
 business_slug: "aria-diesel-part"
 city: "ماهدشت"
 category: "صنعت خودرو و قطعات دیزل"

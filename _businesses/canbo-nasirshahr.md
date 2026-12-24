@@ -1,6 +1,7 @@
 ---
 layout: business
 title: "فروشگاه جانبو نصیرشهر"
+issue_number: 4
 business_slug: "canbo-nasirshahr"
 city: "نصیرشهر"
 category: "فروشگاه زنجیره‌ای"
