@@ -87,4 +87,24 @@
   canvas?.addEventListener('pointerup', () => { dragging = false; canvas.classList.remove('is-dragging'); });
   canvas?.addEventListener('pointercancel', () => { dragging = false; canvas.classList.remove('is-dragging'); });
   download?.addEventListener('click', () => { if (!image) return; canvas.toBlob(blob => { const link = document.createElement('a'); link.download = 'beshenas-business-image.jpg'; link.href = URL.createObjectURL(blob); link.click(); URL.revokeObjectURL(link.href); cropStatus.textContent = 'تصویر آماده دانلود شد؛ حالا آن را در فرم GitHub بارگذاری کن.'; }, 'image/jpeg', .88); });
+
+  const floatingAd = document.querySelector('#floating-ad');
+  const floatingAdFrame = document.querySelector('#floating-ad-frame');
+  const floatingAdClose = document.querySelector('#floating-ad-close');
+  const bannerUrl = 'https://raw.githubusercontent.com/shahabsystem/Timegoo/refs/heads/main/banner.html';
+  let hideAdTimer;
+  const hideAd = () => {
+    if (!floatingAd) return;
+    floatingAd.classList.remove('is-visible');
+    window.setTimeout(() => { floatingAd.hidden = true; if (floatingAdFrame) floatingAdFrame.src = 'about:blank'; }, 260);
+  };
+  if (floatingAd && floatingAdFrame) {
+    window.setTimeout(() => {
+      floatingAdFrame.src = bannerUrl;
+      floatingAd.hidden = false;
+      window.requestAnimationFrame(() => floatingAd.classList.add('is-visible'));
+      hideAdTimer = window.setTimeout(hideAd, 30000);
+    }, 10000);
+    floatingAdClose?.addEventListener('click', () => { window.clearTimeout(hideAdTimer); hideAd(); });
+  }
 })();
