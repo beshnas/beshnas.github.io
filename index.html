@@ -12,7 +12,7 @@ description: راهنمای کسب‌وکارهای محلی، تجربه مشت
         <span class="eyebrow">راهنمای زنده محله</span>
         <h1>برای انتخاب بهتر،<br><mark>بشناس.</mark></h1>
         <p>کسب‌وکارهای واقعی اطراف‌ات را پیدا کن، انتخاب‌های خوب را بشناس و با دیدن تجربه و رأی جامعه محلی، آگاهانه‌تر تصمیم بگیر.</p>
-        <div class="hero-actions"><a class="button button-accent" href="#discover">شروع کشف <span>←</span></a><a class="button button-light" href="{{ '/submit/' | relative_url }}">معرفی یک کسب‌وکار</a><button id="bookmark-site" class="button button-light bookmark-button" type="button" aria-pressed="false" title="برای نشانک مرورگر، از منوی مرورگر استفاده کن">نشانک کردن صفحه</button></div>
+        <div class="hero-actions"><a class="button button-accent" href="#discover">شروع کشف <span>←</span></a><a class="button button-light" href="{{ '/submit/' | relative_url }}">معرفی یک کسب‌وکار</a><button id="bookmark-site" class="button button-light bookmark-button" type="button" aria-haspopup="dialog" aria-controls="bookmark-dialog" title="راهنمای افزودن این صفحه به نشانک‌های مرورگر">راهنمای نشانک</button></div>
         <div class="trust-note"><span class="trust-dot">✓</span><span>اطلاعات شفاف، بررسی‌شده و قابل پیگیری در GitHub</span></div>
       </div>
       <div class="hero-visual" aria-label="کشف مکان‌های محلی">
@@ -22,6 +22,17 @@ description: راهنمای کسب‌وکارهای محلی، تجربه مشت
       </div>
     </div>
   </section>
+
+  <dialog id="bookmark-dialog" class="bookmark-dialog" aria-labelledby="bookmark-dialog-title" dir="rtl">
+    <button class="bookmark-dialog-close" type="button" data-bookmark-close aria-label="بستن راهنمای نشانک">×</button>
+    <span class="eyebrow">ذخیره برای مراجعهٔ بعدی</span>
+    <h2 id="bookmark-dialog-title">بشناس را به نشانک‌های مرورگرت اضافه کن</h2>
+    <p>مرورگر اجازه نمی‌دهد یک وب‌سایت بی‌اجازه برایت نشانک بسازد؛ با این راهنمای کوتاه خودت آن را ذخیره کن:</p>
+    <h3>اندروید و Chrome</h3><p>منوی سه‌نقطهٔ مرورگر را باز کن و «افزودن به نشانک‌ها» یا «Bookmark» را بزن.</p>
+    <h3>رایانه</h3><p><kbd>Ctrl</kbd> + <kbd>D</kbd> در Windows/Linux یا <kbd>⌘</kbd> + <kbd>D</kbd> در Mac را بزن.</p>
+    <h3>iPhone و iPad در Safari</h3><p>دکمهٔ اشتراک‌گذاری را بزن و «Add Bookmark / افزودن نشانک» را انتخاب کن.</p>
+    <div class="bookmark-dialog-actions"><button class="button button-dark" type="button" data-bookmark-close>متوجه شدم</button></div>
+  </dialog>
 
   <section class="shell stats-strip" aria-label="آمار بشناس"><div><strong>{{ businesses.size }}</strong><span>کسب‌وکار محلی</span></div><div><strong>۱۰۰٪</strong><span>متن‌باز و شفاف</span></div><div><strong>هر هفته</strong><span>امتیازدهی تازه</span></div></section>
 

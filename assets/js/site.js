@@ -173,24 +173,13 @@
   });
 
   const bookmarkSite = document.querySelector('#bookmark-site');
-  const bookmarkKey = 'beshenas-homepage-bookmarked';
-  const updateBookmark = () => {
-    if (!bookmarkSite) return;
-    let saved = false;
-    try { saved = localStorage.getItem(bookmarkKey) === '1'; } catch (error) { /* storage may be blocked */ }
-    bookmarkSite.setAttribute('aria-pressed', String(saved));
-    bookmarkSite.textContent = saved ? 'ذخیره شد؛ بازگشت آسان' : 'نشانک کردن صفحه';
-    bookmarkSite.title = saved ? 'این صفحه روی این دستگاه ذخیره شده است؛ برای نشانک مرورگر از منوی مرورگر استفاده کن' : 'برای نشانک مرورگر، از منوی مرورگر استفاده کن';
-  };
-  updateBookmark();
-  bookmarkSite?.addEventListener('click', () => {
-    try {
-      const saved = localStorage.getItem(bookmarkKey) === '1';
-      localStorage.setItem(bookmarkKey, saved ? '0' : '1');
-      updateBookmark();
-    } catch (error) {
-      bookmarkSite.textContent = 'از منوی مرورگر نشانک کن';
-    }
+  const bookmarkDialog = document.querySelector('#bookmark-dialog');
+  bookmarkSite?.addEventListener('click', () => bookmarkDialog?.showModal());
+  bookmarkDialog?.querySelectorAll('[data-bookmark-close]').forEach(button => {
+    button.addEventListener('click', () => bookmarkDialog.close());
+  });
+  bookmarkDialog?.addEventListener('click', event => {
+    if (event.target === bookmarkDialog) bookmarkDialog.close();
   });
 
   const input = document.querySelector('#crop-input');
