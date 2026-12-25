@@ -1,6 +1,7 @@
 (() => {
   const search = document.querySelector('#business-search');
-  const cards = [...document.querySelectorAll('#business-directory [data-name]')];
+  const directory = document.querySelector('#business-directory');
+  const directorySection = document.querySelector('#discover');
   const filters = [...document.querySelectorAll('.filter')];
   const resultCount = document.querySelector('#result-count');
   const noResults = document.querySelector('#no-results');
@@ -9,22 +10,65 @@
   const menuToggle = document.querySelector('.menu-toggle');
   const nav = document.querySelector('#main-nav');
   let category = 'all';
+  let businesses = null;
+  let loadingBusinesses = false;
   const normalize = value => String(value || '').normalize('NFKC').replace(/[يى]/g, 'ی').replace(/[ك]/g, 'ک').replace(/[‌‏ً-ٟ]/g, '').replace(/[۰-۹]/g, digit => '۰۱۲۳۴۵۶۷۸۹'.indexOf(digit)).toLocaleLowerCase('fa').trim();
-
+  const escapeHtml = value => String(value ?? '').replace(/[&<>'"]/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[character]);
+  const categoryFor = raw => {
+    const value = String(raw || '');
+    if (/رستوران|کافه|فست|غذا|قنادی|لبنی/.test(value)) return 'خوراک و نوشیدنی';
+    if (/هتل|اقامت/.test(value)) return 'اقامت';
+    if (/موزه|فرهنگ|کتاب|میراث|هنر/.test(value)) return 'فرهنگ و گردشگری';
+    if (/درمان|پزش|رادیولوژی/.test(value)) return 'سلامت';
+    if (/باشگاه|ورزش/.test(value)) return 'ورزش';
+    if (/فروشگاه|فروش/.test(value)) return 'فروشگاه';
+    if (/صنعت|تولید|ماشین|قطعات|فلز|پلاستیک|بسته‌بندی|مبلمان|چوب|کویل|تهویه|لجستیک/.test(value)) return 'صنعت و تولید';
+    if (/آتلیه|خدمات/.test(value)) return 'خدمات';
+    return 'سایر';
+  };
+  const cardMarkup = business => {
+    const issue = business.issue_number ? `<div class="quick-rating" aria-label="امتیازدهی سریع به ${escapeHtml(business.title)}"><span>رأی سریع</span><a class="quick-vote quick-vote-positive" href="https://github.com/shahabsystem/Beshenas/issues/${encodeURIComponent(business.issue_number)}" target="_blank" rel="noopener" aria-label="رأی مثبت برای ${escapeHtml(business.title)}">+۱</a><a class="quick-vote quick-vote-negative" href="https://github.com/shahabsystem/Beshenas/issues/${encodeURIComponent(business.issue_number)}" target="_blank" rel="noopener" aria-label="رأی منفی برای ${escapeHtml(business.title)}">−۱</a></div>` : '';
+    return `<article class="directory-card"><a class="directory-card-main" href="${escapeHtml(business.url)}"><div class="directory-image"><img src="${escapeHtml(business.image)}" alt="تصویر ${escapeHtml(business.title)}، ${escapeHtml(business.category)}" loading="lazy"></div><div><span class="eyebrow">${escapeHtml(business.category)}</span><h3>${escapeHtml(business.title)}</h3><p>${escapeHtml(business.address)}</p><span class="read-more">مشاهده جزئیات <b>←</b></span></div></a>${issue}</article>`;
+  };
+  const loadBusinesses = async () => {
+    if (businesses || loadingBusinesses) return;
+    loadingBusinesses = true;
+    if (directory) directory.innerHTML = '<div class="empty-state empty-state-soft"><span class="empty-icon">…</span><strong>در حال آماده‌سازی فهرست</strong><span>اطلاعات کسب‌وکارها در حال دریافت است.</span></div>';
+    try {
+      const source = directorySection?.dataset.directorySource;
+      const response = await fetch(source, { headers: { Accept: 'application/json' } });
+      if (!response.ok) throw new Error(`directory request failed: ${response.status}`);
+      businesses = (await response.json()).map(item => ({ ...item, group: categoryFor(item.category), searchText: normalize(`${item.title} ${item.category} ${item.address}`) }));
+      render();
+    } catch (error) {
+      loadingBusinesses = false;
+      if (directory) directory.innerHTML = '<div class="empty-state"><span class="empty-icon">!</span><strong>فهرست موقتاً در دسترس نیست</strong><span>لطفاً چند لحظه بعد دوباره تلاش کن.</span></div>';
+      if (resultCount) resultCount.textContent = 'دریافت فهرست ناموفق بود';
+    }
+  };
   const render = () => {
     const query = normalize(search?.value);
     const browsing = Boolean(query) || category !== 'all';
-    let visible = 0;
-    cards.forEach(card => {
-      const matchesText = !query || normalize(card.dataset.name).includes(query);
-      const matchesCategory = category === 'all' || normalize(card.dataset.category) === normalize(category);
-      const show = browsing && matchesText && matchesCategory;
-      card.hidden = !show;
-      if (show) visible += 1;
-    });
-    if (resultCount) resultCount.textContent = browsing ? `${visible} نتیجه` : 'برای شروع، جست‌وجو یا یک دسته‌بندی را انتخاب کنید';
-    if (directoryPrompt) directoryPrompt.hidden = browsing;
-    if (noResults) noResults.hidden = !browsing || visible !== 0;
+    if (!browsing) {
+      if (directory) directory.innerHTML = '';
+      if (resultCount) resultCount.textContent = 'برای شروع، جست‌وجو یا یک دسته‌بندی را انتخاب کنید';
+      if (directoryPrompt) directoryPrompt.hidden = false;
+      if (noResults) noResults.hidden = true;
+      if (clearSearch) clearSearch.hidden = !query;
+      return;
+    }
+    if (!businesses) {
+      if (directoryPrompt) directoryPrompt.hidden = true;
+      if (noResults) noResults.hidden = true;
+      if (resultCount) resultCount.textContent = 'در حال آماده‌سازی فهرست…';
+      loadBusinesses();
+      return;
+    }
+    const matches = businesses.filter(item => (!query || item.searchText.includes(query)) && (category === 'all' || normalize(item.group) === normalize(category)));
+    if (directory) directory.innerHTML = matches.length ? matches.map(cardMarkup).join('') : '';
+    if (resultCount) resultCount.textContent = `${matches.length} نتیجه`;
+    if (directoryPrompt) directoryPrompt.hidden = true;
+    if (noResults) noResults.hidden = matches.length !== 0;
     if (clearSearch) clearSearch.hidden = !query;
   };
 
