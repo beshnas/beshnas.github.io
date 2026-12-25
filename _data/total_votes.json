@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T14:43:38.441Z",
+  "updated_at": "2026-12-25T18:36:15.529Z",
   "positive": [
     {
       "slug": "armenia-cafe",
@@ -27,10 +27,36 @@
       "score": 1
     },
     {
+      "slug": "mahan-supermarket-azari",
+      "issue_number": 87,
+      "score": 1
+    },
+    {
       "slug": "ofogh-kourosh-zare-chahardangeh",
       "issue_number": 84,
       "score": 1
     }
   ],
-  "negative": []
+  "negative": [
+    {
+      "slug": "kalhor-group-robat-karim",
+      "issue_number": 21,
+      "score": 1
+    },
+    {
+      "slug": "mobilyat-modern-vahnabad",
+      "issue_number": 68,
+      "score": 1
+    },
+    {
+      "slug": "shahab-system-nasirshahr",
+      "issue_number": 21,
+      "score": 1
+    },
+    {
+      "slug": "u-auto-gallery-azari",
+      "issue_number": 89,
+      "score": 1
+    }
+  ]
 }

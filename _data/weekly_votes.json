@@ -32,11 +32,38 @@
       "negative": 0
     },
     {
+      "slug": "mahan-supermarket-azari",
+      "issue_number": 87,
+      "score": 1,
+      "negative": 0
+    },
+    {
       "slug": "ofogh-kourosh-zare-chahardangeh",
       "issue_number": 84,
       "score": 1,
       "negative": 0
     }
   ],
-  "negative": []
+  "negative": [
+    {
+      "slug": "kalhor-group-robat-karim",
+      "issue_number": 21,
+      "score": 1
+    },
+    {
+      "slug": "mobilyat-modern-vahnabad",
+      "issue_number": 68,
+      "score": 1
+    },
+    {
+      "slug": "shahab-system-nasirshahr",
+      "issue_number": 21,
+      "score": 1
+    },
+    {
+      "slug": "u-auto-gallery-azari",
+      "issue_number": 89,
+      "score": 1
+    }
+  ]
 }
