@@ -16,11 +16,18 @@ layout: default
       </div>
       {% assign current_positive = site.data.weekly_votes.positive | where: 'slug', page.business_slug | first %}
       {% assign current_negative = site.data.weekly_votes.negative | where: 'slug', page.business_slug | first %}
+      {% assign overall_positive = site.data.total_votes.positive | where: 'slug', page.business_slug | first %}
+      {% assign overall_negative = site.data.total_votes.negative | where: 'slug', page.business_slug | first %}
       <section class="vote-card" aria-label="امتیاز جامعهٔ بشناس برای این هفته">
         <div class="vote-heading"><small>امتیاز جامعهٔ بشناس در این هفته</small><strong>{{ site.data.weekly_votes.period | default: 'دورهٔ جاری' }}</strong></div>
         <div class="vote-counts"><span class="positive"><b>+{{ current_positive.score | default: 0 }}</b> رأی مثبت</span><span class="negative"><b>−{{ current_negative.score | default: 0 }}</b> رأی منفی</span></div>
       </section>
-      {% assign issue_number = site.data.issue_numbers[page.business_slug] %}
+      <div class="overall-votes" aria-label="مجموع رأی‌ها از ابتدای ثبت">
+        <strong>مجموع رأی‌ها از ابتدای ثبت</strong>
+        <span class="positive">+{{ overall_positive.score | default: 0 }} رأی مثبت</span>
+        <span class="negative">−{{ overall_negative.score | default: 0 }} رأی منفی</span>
+      </div>
+      {% assign issue_number = page.issue_number | default: site.data.issue_numbers[page.business_slug] %}
       {% if issue_number %}
       <div class="github-vote"><p>برای ثبت رأی، وارد گفت‌وگوی این کسب‌وکار در GitHub شو و Reaction مثبت یا منفی را انتخاب کن.</p><div class="vote-actions"><a class="vote-action vote-action-positive" href="{{ site.repository_url }}/issues/{{ issue_number }}" target="_blank" rel="noopener">ثبت رأی مثبت ↗</a><a class="vote-action vote-action-negative" href="{{ site.repository_url }}/issues/{{ issue_number }}" target="_blank" rel="noopener">ثبت رأی منفی ↗</a></div></div>
       {% else %}

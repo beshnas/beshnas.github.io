@@ -65,3 +65,9 @@ html,body,button,input,textarea,select{font-family:'Vazir',Tahoma,'Segoe UI',san
 .vote-unavailable{border:1px dashed var(--line)}
 .vote-unavailable p{margin:0}
 @media(max-width:540px){.quick-rating{right:7px;top:7px;gap:3px;padding:5px}.quick-rating-counts{gap:3px}.quick-rating-counts span{font-size:10px}.rating-pending{font-size:8px}.vote-counts span b{font-size:18px}.vote-actions{width:100%}.vote-action{flex:1}}
+
+/* Lifetime community totals stay separate from the weekly leaderboard score. */
+.overall-votes{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;margin-top:10px;padding:12px 15px;border:1px solid var(--line);border-radius:14px;background:var(--white);font-size:11px}
+.overall-votes strong{width:100%;font-size:11px}
+.overall-votes span{font-weight:900}
+@media(max-width:540px){.overall-votes{gap:8px 14px}.overall-votes span{font-size:10px}}

@@ -11,6 +11,7 @@ on:
       - 'scripts/sync-weekly-votes.mjs'
 permissions:
   contents: write
+  issues: read
 jobs:
   sync:
     runs-on: ubuntu-latest
@@ -27,6 +28,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add _data/weekly_votes.json
+          git add _data/weekly_votes.json _data/total_votes.json
           git diff --cached --quiet || git commit -m "Refresh weekly business votes"
           git push

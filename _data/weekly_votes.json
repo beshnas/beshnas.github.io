@@ -1,5 +1,12 @@
 {
   "period": "2026-12-24",
-  "positive": [],
+  "positive": [
+    {
+      "slug": "gooshe-cafe",
+      "issue_number": 36,
+      "score": 1,
+      "negative": 0
+    }
+  ],
   "negative": []
 }

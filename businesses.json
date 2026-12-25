@@ -13,6 +13,8 @@ layout: null
   {% endfor %}
   {% assign positive_vote = site.data.weekly_votes.positive | where: 'slug', business.business_slug | first %}
   {% assign negative_vote = site.data.weekly_votes.negative | where: 'slug', business.business_slug | first %}
+  {% assign positive_total = site.data.total_votes.positive | where: 'slug', business.business_slug | first %}
+  {% assign negative_total = site.data.total_votes.negative | where: 'slug', business.business_slug | first %}
   {
     "title": {{ business.title | jsonify }},
     "category": {{ business.category | default: '' | jsonify }},
@@ -20,9 +22,11 @@ layout: null
     "address": {{ business.address | default: '' | jsonify }},
     "image": {{ business.image | default: '/assets/placeholder-business.svg' | relative_url | jsonify }},
     "url": {{ business.url | relative_url | jsonify }},
-    "issue_number": {{ site.data.issue_numbers[business.business_slug] | default: nil | jsonify }},
+    "issue_number": {{ business.issue_number | default: site.data.issue_numbers[business.business_slug] | default: nil | jsonify }},
     "positive_votes": {{ positive_vote.score | default: 0 | jsonify }},
-    "negative_votes": {{ negative_vote.score | default: 0 | jsonify }}
+    "negative_votes": {{ negative_vote.score | default: 0 | jsonify }},
+    "positive_total": {{ positive_total.score | default: 0 | jsonify }},
+    "negative_total": {{ negative_total.score | default: 0 | jsonify }}
   }{% unless forloop.last %},{% endunless %}
 {% endfor %}
 ]
