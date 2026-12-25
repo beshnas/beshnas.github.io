@@ -97,6 +97,27 @@
   document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
   window.addEventListener('resize', () => { if (window.innerWidth > 800) closeMenu(); });
 
+  const bookmarkSite = document.querySelector('#bookmark-site');
+  const bookmarkKey = 'beshenas-homepage-bookmarked';
+  const updateBookmark = () => {
+    if (!bookmarkSite) return;
+    let saved = false;
+    try { saved = localStorage.getItem(bookmarkKey) === '1'; } catch (error) { /* storage may be blocked */ }
+    bookmarkSite.setAttribute('aria-pressed', String(saved));
+    bookmarkSite.textContent = saved ? 'ذخیره شد؛ بازگشت آسان' : 'نشانک کردن صفحه';
+    bookmarkSite.title = saved ? 'این صفحه روی این دستگاه ذخیره شده است؛ برای نشانک مرورگر از منوی مرورگر استفاده کن' : 'برای نشانک مرورگر، از منوی مرورگر استفاده کن';
+  };
+  updateBookmark();
+  bookmarkSite?.addEventListener('click', () => {
+    try {
+      const saved = localStorage.getItem(bookmarkKey) === '1';
+      localStorage.setItem(bookmarkKey, saved ? '0' : '1');
+      updateBookmark();
+    } catch (error) {
+      bookmarkSite.textContent = 'از منوی مرورگر نشانک کن';
+    }
+  });
+
   const input = document.querySelector('#crop-input');
   const stage = document.querySelector('#crop-stage');
   const canvas = document.querySelector('#crop-canvas');
