@@ -123,7 +123,7 @@ jobs:
           description: {q(os.environ["DESCRIPTION"])}
           latitude: {os.environ["LATITUDE"]}
           longitude: {os.environ["LONGITUDE"]}
-          image: {q("/Beshenas/assets/uploads/" + os.environ["SLUG"] + ".jpg")}
+          image: {q("/assets/uploads/" + os.environ["SLUG"] + ".jpg")}
           issue_number: {os.environ["ISSUE_NUMBER"]}
           ---
           '''

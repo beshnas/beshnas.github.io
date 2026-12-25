@@ -1,6 +1,6 @@
 name: بشناس
-url: https://shahabsystem.github.io
-baseurl: /Beshenas
+url: https://beshnas.github.io
+baseurl: ""
 lang: fa
 dir: rtl
 markdown: kramdown
