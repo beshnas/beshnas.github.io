@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T14:33:21.492Z",
+  "updated_at": "2026-12-25T14:43:38.441Z",
   "positive": [
     {
       "slug": "armenia-cafe",
@@ -24,6 +24,11 @@
     {
       "slug": "kohan-cafe",
       "issue_number": 29,
+      "score": 1
+    },
+    {
+      "slug": "ofogh-kourosh-zare-chahardangeh",
+      "issue_number": 84,
       "score": 1
     }
   ],
