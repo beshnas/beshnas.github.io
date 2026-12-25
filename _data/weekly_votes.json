@@ -2,8 +2,38 @@
   "period": "2026-12-24",
   "positive": [
     {
+      "slug": "armenia-cafe",
+      "issue_number": 30,
+      "score": 1,
+      "negative": 0
+    },
+    {
+      "slug": "bonak-cafe",
+      "issue_number": 28,
+      "score": 1,
+      "negative": 0
+    },
+    {
+      "slug": "briyan-kadeh-bahar",
+      "issue_number": 37,
+      "score": 1,
+      "negative": 0
+    },
+    {
+      "slug": "deniz-restaurant-nasirshahr",
+      "issue_number": 31,
+      "score": 1,
+      "negative": 0
+    },
+    {
       "slug": "gooshe-cafe",
       "issue_number": 36,
+      "score": 1,
+      "negative": 0
+    },
+    {
+      "slug": "kohan-cafe",
+      "issue_number": 29,
       "score": 1,
       "negative": 0
     }
