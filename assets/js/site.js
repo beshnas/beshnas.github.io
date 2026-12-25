@@ -4,6 +4,7 @@
   const filters = [...document.querySelectorAll('.filter')];
   const resultCount = document.querySelector('#result-count');
   const noResults = document.querySelector('#no-results');
+  const directoryPrompt = document.querySelector('#directory-prompt');
   const clearSearch = document.querySelector('#clear-search');
   const menuToggle = document.querySelector('.menu-toggle');
   const nav = document.querySelector('#main-nav');
@@ -12,19 +13,22 @@
 
   const render = () => {
     const query = normalize(search?.value);
+    const browsing = Boolean(query) || category !== 'all';
     let visible = 0;
     cards.forEach(card => {
       const matchesText = !query || normalize(card.dataset.name).includes(query);
       const matchesCategory = category === 'all' || normalize(card.dataset.category) === normalize(category);
-      const show = matchesText && matchesCategory;
+      const show = browsing && matchesText && matchesCategory;
       card.hidden = !show;
       if (show) visible += 1;
     });
-    if (resultCount) resultCount.textContent = `${visible} نتیجه`;
-    if (noResults) noResults.hidden = visible !== 0;
+    if (resultCount) resultCount.textContent = browsing ? `${visible} نتیجه` : 'برای شروع، جست‌وجو یا یک دسته‌بندی را انتخاب کنید';
+    if (directoryPrompt) directoryPrompt.hidden = browsing;
+    if (noResults) noResults.hidden = !browsing || visible !== 0;
     if (clearSearch) clearSearch.hidden = !query;
   };
 
+  render();
   search?.addEventListener('input', render);
   clearSearch?.addEventListener('click', () => { search.value = ''; search.focus(); render(); });
   filters.forEach(button => button.addEventListener('click', () => {
