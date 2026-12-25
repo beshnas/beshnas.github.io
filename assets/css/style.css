@@ -34,3 +34,11 @@ html,body,button,input,textarea,select{font-family:'Vazir',Tahoma,'Segoe UI',san
 @keyframes bookmark-pulse{0%,100%{transform:scale(.96);opacity:.25}50%{transform:scale(1.04);opacity:.7}}
 @media(max-width:540px){.bookmark-button{left:12px;bottom:108px;min-height:44px;padding:11px 14px;font-size:11px}.bookmark-button::before{inset:-6px}}
 @media(prefers-reduced-motion:reduce){.bookmark-button::before,.bookmark-button::after{animation:none}.bookmark-button{transition:none}}
+
+
+/* Moving stroke follows the button shape instead of rotating a rectangle */
+.bookmark-button::before{inset:-5px;padding:2px;border:0;border-radius:20px;background:conic-gradient(from 0deg,transparent 0deg 245deg,var(--ink) 280deg,var(--coral) 320deg,transparent 355deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:bookmark-border 1.8s linear infinite}
+.bookmark-button::after{display:none}
+.bookmark-button[aria-pressed="true"]::before{background:#47885b;animation:none}
+@keyframes bookmark-border{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.bookmark-button::before{animation:none}}
