@@ -1,0 +1,28 @@
+---
+layout: null
+permalink: /feed.xml
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ site.name | xml_escape }}</title>
+    <link>{{ site.url | xml_escape }}/</link>
+    <description>تازه‌ترین کسب‌وکارهای محلی ثبت‌شده در بشناس؛ راهنمای تجربه‌های عمومی برای انتخاب آگاهانه‌تر.</description>
+    <language>fa-IR</language>
+    <atom:link href="{{ '/feed.xml' | absolute_url | xml_escape }}" rel="self" type="application/rss+xml" />
+    <lastBuildDate>{{ site.time | date_to_rfc822 }}</lastBuildDate>
+    {% for slug in site.data.latest_businesses %}
+      {% assign business = site.businesses | where: 'business_slug', slug | first %}
+      {% if business %}
+    <item>
+      <title>{{ business.title | xml_escape }}</title>
+      <link>{{ business.url | absolute_url | xml_escape }}</link>
+      <guid isPermaLink="true">{{ business.url | absolute_url | xml_escape }}</guid>
+      <description>{{ business.description | default: business.address | xml_escape }}</description>
+      {% if business.category %}<category>{{ business.category | xml_escape }}</category>{% endif %}
+      {% if business.date %}<pubDate>{{ business.date | date_to_rfc822 }}</pubDate>{% endif %}
+    </item>
+      {% endif %}
+    {% endfor %}
+  </channel>
+</rss>

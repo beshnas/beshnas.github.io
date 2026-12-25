@@ -3,6 +3,7 @@ url: https://beshnas.github.io
 baseurl: ""
 repository_url: "https://github.com/beshnas/beshnas.github.io"
 moderation_api_url: "https://beshnas-moderation.shsdolby.workers.dev/api/reports"
+moderation_session_url: "https://beshnas-moderation.shsdolby.workers.dev/api/admin/session"
 moderation_admin_url: "https://beshnas-moderation.shsdolby.workers.dev/admin"
 lang: fa
 dir: rtl

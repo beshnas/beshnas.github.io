@@ -3,9 +3,18 @@ layout: null
 ---
 [
 {% for business in site.businesses %}
+  {% assign business_category_group = 'سایر' %}
+  {% for rule in site.data.business_category_rules %}
+    {% assign category_rule_matches = false %}
+    {% for term in rule.terms %}
+      {% if business.category contains term %}{% assign business_category_group = rule.name %}{% assign category_rule_matches = true %}{% break %}{% endif %}
+    {% endfor %}
+    {% if category_rule_matches %}{% break %}{% endif %}
+  {% endfor %}
   {
     "title": {{ business.title | jsonify }},
     "category": {{ business.category | default: '' | jsonify }},
+    "group": {{ business_category_group | jsonify }},
     "address": {{ business.address | default: '' | jsonify }},
     "image": {{ business.image | default: '/assets/placeholder-business.svg' | relative_url | jsonify }},
     "url": {{ business.url | relative_url | jsonify }},

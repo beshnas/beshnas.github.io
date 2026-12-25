@@ -19,18 +19,6 @@
   const normalize = value => String(value || '').normalize('NFKC').replace(/[يى]/g, 'ی').replace(/[ك]/g, 'ک').replace(/[‌‏ً-ٟ]/g, '').replace(/[۰-۹]/g, digit => '۰۱۲۳۴۵۶۷۸۹'.indexOf(digit)).toLocaleLowerCase('fa').trim();
   const escapeHtml = value => String(value ?? '').replace(/[&<>'"]/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[character]);
   const repositoryUrl = 'https://github.com/beshnas/beshnas.github.io';
-  const categoryFor = raw => {
-    const value = String(raw || '');
-    if (/رستوران|کافه|فست|غذا|قنادی|لبنی/.test(value)) return 'خوراک و نوشیدنی';
-    if (/هتل|اقامت/.test(value)) return 'اقامت';
-    if (/موزه|فرهنگ|کتاب|میراث|هنر/.test(value)) return 'فرهنگ و گردشگری';
-    if (/درمان|پزش|رادیولوژی/.test(value)) return 'سلامت';
-    if (/باشگاه|ورزش/.test(value)) return 'ورزش';
-    if (/فروشگاه|فروش/.test(value)) return 'فروشگاه';
-    if (/صنعت|تولید|ماشین|قطعات|فلز|پلاستیک|بسته‌بندی|مبلمان|چوب|کویل|تهویه|لجستیک/.test(value)) return 'صنعت و تولید';
-    if (/آتلیه|خدمات/.test(value)) return 'خدمات';
-    return 'سایر';
-  };
   const cardMarkup = business => {
     const issue = business.issue_number ? `<div class="quick-rating" aria-label="امتیازدهی سریع به ${escapeHtml(business.title)}"><span>رأی سریع</span><a class="quick-vote quick-vote-positive" href="${repositoryUrl}/issues/${encodeURIComponent(business.issue_number)}" target="_blank" rel="noopener" aria-label="رأی مثبت برای ${escapeHtml(business.title)}">+۱</a><a class="quick-vote quick-vote-negative" href="${repositoryUrl}/issues/${encodeURIComponent(business.issue_number)}" target="_blank" rel="noopener" aria-label="رأی منفی برای ${escapeHtml(business.title)}">−۱</a></div>` : '';
     return `<article class="directory-card"><a class="directory-card-main" href="${escapeHtml(business.url)}"><div class="directory-image"><img src="${escapeHtml(business.image)}" alt="تصویر ${escapeHtml(business.title)}، ${escapeHtml(business.category)}" loading="lazy"></div><div><span class="eyebrow">${escapeHtml(business.category)}</span><h3>${escapeHtml(business.title)}</h3><p>${escapeHtml(business.address)}</p><span class="read-more">مشاهده جزئیات <b>←</b></span></div></a>${issue}</article>`;
@@ -43,7 +31,7 @@
       const source = directorySection?.dataset.directorySource;
       const response = await fetch(source, { headers: { Accept: 'application/json' } });
       if (!response.ok) throw new Error(`directory request failed: ${response.status}`);
-      businesses = (await response.json()).map(item => ({ ...item, group: categoryFor(item.category), searchText: normalize(`${item.title} ${item.category} ${item.address}`) }));
+      businesses = (await response.json()).map(item => ({ ...item, group: item.group || 'سایر', searchText: normalize(`${item.title} ${item.category} ${item.group || ''} ${item.address}`) }));
       render();
     } catch (error) {
       loadingBusinesses = false;
@@ -146,6 +134,16 @@
       }
     });
   });
+
+  const moderationLink = document.querySelector('.moderation-link');
+  if (moderationLink?.dataset.sessionUrl) {
+    fetch(moderationLink.dataset.sessionUrl, { credentials: 'include', headers: { Accept: 'application/json' } })
+      .then(response => response.ok ? response.json() : null)
+      .then(data => {
+        if (data?.authenticated === true && data.login === 'shahabsystem') moderationLink.hidden = false;
+      })
+      .catch(() => {});
+  }
 
   const themeStorageKey = 'beshnas-theme-choice';
   const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');

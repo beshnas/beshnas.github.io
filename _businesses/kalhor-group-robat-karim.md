@@ -3,7 +3,7 @@ layout: business
 title: "گروه خودرویی کلهر منفرد"
 business_slug: "kalhor-group-robat-karim"
 city: "رباط‌کریم"
-category: "فروشگاه"
+category: "خودرو و نمایشگاه خودرو"
 phone: "+98 21 5643 9700"
 address: "F4P3+V5X، رباط‌کریم، استان تهران، ایران"
 description: "گروه خودرویی کلهر منفرد، فروشندهٔ خودرو در رباط‌کریم است. اطلاعات تماس و امتیاز کاربران از صفحهٔ Google Maps نقل شده‌اند و ممکن است تغییر کنند."

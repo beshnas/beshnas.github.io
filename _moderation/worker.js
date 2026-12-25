@@ -45,6 +45,16 @@ function reportCors(origin) {
     'Vary': 'Origin'
   };
 }
+function adminSessionCors(origin) {
+  return {
+    'Access-Control-Allow-Origin': origin,
+    'Access-Control-Allow-Credentials': 'true',
+    'Access-Control-Allow-Methods': 'GET, OPTIONS',
+    'Access-Control-Allow-Headers': 'Accept',
+    'Access-Control-Max-Age': '86400',
+    'Vary': 'Origin'
+  };
+}
 function cookieValue(request, name) {
   const cookies = request.headers.get('Cookie') || '';
   for (const part of cookies.split(';')) {
@@ -57,9 +67,9 @@ function cookieValue(request, name) {
 function safeSlug(value) { return typeof value === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value) && value.length <= 120; }
 function safeId(value) { return typeof value === 'string' && /^[0-9a-f-]{36}$/i.test(value); }
 function cookieHeader(value, maxAge) {
-  return `bm_session=${value}; Path=/; Max-Age=${maxAge}; HttpOnly; Secure; SameSite=Lax`;
+  return `bm_session=${value}; Path=/; Max-Age=${maxAge}; HttpOnly; Secure; SameSite=None`;
 }
-function clearCookieHeader() { return 'bm_session=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax'; }
+function clearCookieHeader() { return 'bm_session=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=None'; }
 function workerOrigin(request) { return new URL(request.url).origin; }
 function isSameOriginPost(request) { return request.headers.get('Origin') === workerOrigin(request); }
 
@@ -314,6 +324,16 @@ async function handleRequest(request, env) {
   const url = new URL(request.url);
   const path = url.pathname;
   if (path === '/health') return json({ ok: true, service: 'beshnas-moderation' });
+  if (path === '/api/admin/session') {
+    const origin = request.headers.get('Origin') || '';
+    if (origin !== SITE_ORIGIN) return json({ authenticated: false }, 403);
+    const headers = adminSessionCors(origin);
+    if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers });
+    if (request.method !== 'GET') return json({ error: 'روش درخواست پشتیبانی نمی‌شود.' }, 405, headers);
+    const login = await requireAdmin(request, env);
+    if (login !== MANAGER_LOGIN) return json({ authenticated: false }, 401, headers);
+    return json({ authenticated: true, login }, 200, headers);
+  }
   if (path === '/api/reports') return reportHandler(request, env);
   if (path === '/setup' && request.method === 'GET') {
     try {

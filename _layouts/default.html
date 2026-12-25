@@ -8,6 +8,7 @@
   <meta name="theme-color" content="#10233f">
   <script>(()=>{try{let mode=localStorage.getItem('beshnas-theme-choice');if(!['auto','light','dark'].includes(mode))mode='auto';const dark=mode==='dark'||(mode==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.themeMode=mode;document.documentElement.dataset.theme=dark?'dark':'light'}catch{document.documentElement.dataset.themeMode='auto';document.documentElement.dataset.theme='light'}})();</script>
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <link rel="alternate" type="application/rss+xml" title="فید RSS بشناس" href="{{ '/feed.xml' | absolute_url }}">
   {% seo %}
 </head>
 <body>
@@ -42,7 +43,7 @@
   <footer class="site-footer">
     <div class="shell footer-grid">
       <div><strong>بشناس</strong><p>انتخاب بهتر، با شناخت بیشتر.</p></div>
-      <div><span>متن‌باز و جامعه‌محور</span><span>امتیازها هر پنج‌شنبه تازه می‌شوند</span><a href="{{ '/about/' | relative_url }}">هدف و روش بررسی در بشناس</a><a class="footer-contact" href="https://cruz.ir/" target="_blank" rel="noopener">کارت ویزیت و راه ارتباطی: cruz.ir ↗</a><a class="moderation-link" href="{{ site.moderation_admin_url | escape }}" target="_blank" rel="noopener">پنل مدیریت گزارش‌ها ↗</a></div>
+      <div><span>متن‌باز و جامعه‌محور</span><span>امتیازها هر پنج‌شنبه تازه می‌شوند</span><a href="{{ '/about/' | relative_url }}">هدف و روش بررسی در بشناس</a><a href="{{ '/feed.xml' | relative_url }}">فید RSS تازه‌ترین کسب‌وکارها</a><a class="footer-contact" href="https://cruz.ir/" target="_blank" rel="noopener">کارت ویزیت و راه ارتباطی: cruz.ir ↗</a><a class="moderation-link" data-session-url="{{ site.moderation_session_url | escape }}" href="{{ site.moderation_admin_url | escape }}" target="_blank" rel="noopener" hidden>پنل مدیریت گزارش‌ها ↗</a></div>
     </div>
     <div class="shell"><p class="footer-disclaimer">توضیح دربارهٔ نظرها و امتیازها: نظرها و تجربه‌های درج‌شده، دیدگاه کاربران هستند. بشناس صحت آن‌ها را مستقلاً تأیید یا رد نمی‌کند و این مطالب لزوماً دیدگاه بشناس نیستند. امتیازهای دوره‌ای هر کسب‌وکار بر اساس رأی‌های کاربران محاسبه می‌شود؛ امتیازهای منابع بیرونی نیز با ذکر منبع نمایش داده می‌شوند. برای تصمیم‌گیری، اطلاعات را با منابع مستقل بررسی کنید.</p></div>
   </footer>
