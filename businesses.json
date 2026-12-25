@@ -9,7 +9,7 @@ layout: null
     "address": {{ business.address | default: '' | jsonify }},
     "image": {{ business.image | default: '/assets/placeholder-business.svg' | relative_url | jsonify }},
     "url": {{ business.url | relative_url | jsonify }},
-    "issue_number": {{ business.issue_number | default: nil | jsonify }}
+    "issue_number": {{ site.data.issue_numbers[business.business_slug] | default: nil | jsonify }}
   }{% unless forloop.last %},{% endunless %}
 {% endfor %}
 ]

@@ -9,11 +9,16 @@
   const clearSearch = document.querySelector('#clear-search');
   const menuToggle = document.querySelector('.menu-toggle');
   const nav = document.querySelector('#main-nav');
+  const categoryMenu = document.querySelector('.nav-category');
+  const categoryMenuToggle = document.querySelector('.nav-category-toggle');
+  const categoryMenuList = document.querySelector('#category-nav-list');
+  const themeChoice = document.querySelector('#theme-choice');
   let category = 'all';
   let businesses = null;
   let loadingBusinesses = false;
   const normalize = value => String(value || '').normalize('NFKC').replace(/[يى]/g, 'ی').replace(/[ك]/g, 'ک').replace(/[‌‏ً-ٟ]/g, '').replace(/[۰-۹]/g, digit => '۰۱۲۳۴۵۶۷۸۹'.indexOf(digit)).toLocaleLowerCase('fa').trim();
   const escapeHtml = value => String(value ?? '').replace(/[&<>'"]/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[character]);
+  const repositoryUrl = 'https://github.com/beshnas/beshnas.github.io';
   const categoryFor = raw => {
     const value = String(raw || '');
     if (/رستوران|کافه|فست|غذا|قنادی|لبنی/.test(value)) return 'خوراک و نوشیدنی';
@@ -27,7 +32,7 @@
     return 'سایر';
   };
   const cardMarkup = business => {
-    const issue = business.issue_number ? `<div class="quick-rating" aria-label="امتیازدهی سریع به ${escapeHtml(business.title)}"><span>رأی سریع</span><a class="quick-vote quick-vote-positive" href="https://github.com/shahabsystem/issues/${encodeURIComponent(business.issue_number)}" target="_blank" rel="noopener" aria-label="رأی مثبت برای ${escapeHtml(business.title)}">+۱</a><a class="quick-vote quick-vote-negative" href="https://github.com/shahabsystem/issues/${encodeURIComponent(business.issue_number)}" target="_blank" rel="noopener" aria-label="رأی منفی برای ${escapeHtml(business.title)}">−۱</a></div>` : '';
+    const issue = business.issue_number ? `<div class="quick-rating" aria-label="امتیازدهی سریع به ${escapeHtml(business.title)}"><span>رأی سریع</span><a class="quick-vote quick-vote-positive" href="${repositoryUrl}/issues/${encodeURIComponent(business.issue_number)}" target="_blank" rel="noopener" aria-label="رأی مثبت برای ${escapeHtml(business.title)}">+۱</a><a class="quick-vote quick-vote-negative" href="${repositoryUrl}/issues/${encodeURIComponent(business.issue_number)}" target="_blank" rel="noopener" aria-label="رأی منفی برای ${escapeHtml(business.title)}">−۱</a></div>` : '';
     return `<article class="directory-card"><a class="directory-card-main" href="${escapeHtml(business.url)}"><div class="directory-image"><img src="${escapeHtml(business.image)}" alt="تصویر ${escapeHtml(business.title)}، ${escapeHtml(business.category)}" loading="lazy"></div><div><span class="eyebrow">${escapeHtml(business.category)}</span><h3>${escapeHtml(business.title)}</h3><p>${escapeHtml(business.address)}</p><span class="read-more">مشاهده جزئیات <b>←</b></span></div></a>${issue}</article>`;
   };
   const loadBusinesses = async () => {
@@ -72,6 +77,11 @@
     if (clearSearch) clearSearch.hidden = !query;
   };
 
+  const requestedCategory = new URLSearchParams(window.location.search).get('category');
+  if (requestedCategory && filters.some(button => normalize(button.dataset.category) === normalize(requestedCategory))) {
+    category = requestedCategory;
+    filters.forEach(button => button.classList.toggle('active', normalize(button.dataset.category) === normalize(category)));
+  }
   render();
   search?.addEventListener('input', render);
   clearSearch?.addEventListener('click', () => { search.value = ''; search.focus(); render(); });
@@ -84,18 +94,83 @@
     if (!menuToggle || !nav) return;
     menuToggle.setAttribute('aria-expanded', 'false');
     nav.classList.remove('is-open');
+    if (categoryMenuToggle && categoryMenuList) {
+      categoryMenuToggle.setAttribute('aria-expanded', 'false');
+      categoryMenuList.hidden = true;
+    }
   };
   menuToggle?.addEventListener('click', () => {
     const open = menuToggle.getAttribute('aria-expanded') === 'true';
     menuToggle.setAttribute('aria-expanded', String(!open));
     nav?.classList.toggle('is-open', !open);
   });
+  categoryMenuToggle?.addEventListener('click', () => {
+    const open = categoryMenuToggle.getAttribute('aria-expanded') === 'true';
+    categoryMenuToggle.setAttribute('aria-expanded', String(!open));
+    if (categoryMenuList) categoryMenuList.hidden = open;
+  });
   nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
   document.addEventListener('click', event => {
     if (nav?.classList.contains('is-open') && !nav.contains(event.target) && !menuToggle?.contains(event.target)) closeMenu();
+    if (categoryMenu && !categoryMenu.contains(event.target) && categoryMenuToggle && categoryMenuList) {
+      categoryMenuToggle.setAttribute('aria-expanded', 'false');
+      categoryMenuList.hidden = true;
+    }
   });
   document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
   window.addEventListener('resize', () => { if (window.innerWidth > 800) closeMenu(); });
+
+  document.querySelectorAll('.report-form').forEach(form => {
+    const status = form.querySelector('.report-status');
+    const submit = form.querySelector('button[type="submit"]');
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      submit.disabled = true;
+      status.textContent = 'در حال ارسال گزارش…';
+      try {
+        const response = await fetch(form.dataset.reportEndpoint, {
+          method: 'POST',
+          mode: 'cors',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ slug: form.dataset.slug, reason: form.elements.reason.value, details: form.elements.details.value })
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.error || 'ارسال گزارش ناموفق بود؛ کمی بعد دوباره تلاش کن.');
+        status.textContent = data.message || 'گزارش ثبت شد.';
+        form.reset();
+      } catch (error) {
+        status.textContent = error.message || 'اتصال برقرار نشد؛ کمی بعد دوباره تلاش کن.';
+      } finally {
+        submit.disabled = false;
+      }
+    });
+  });
+
+  const themeStorageKey = 'beshnas-theme-choice';
+  const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+  let themeMode = 'auto';
+  const applyTheme = (mode, persist = false) => {
+    themeMode = ['auto', 'light', 'dark'].includes(mode) ? mode : 'auto';
+    const dark = themeMode === 'dark' || (themeMode === 'auto' && systemTheme.matches);
+    document.documentElement.dataset.themeMode = themeMode;
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    if (themeChoice) themeChoice.value = themeMode;
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) themeMeta.content = dark ? '#0e1928' : '#10233f';
+    if (persist) {
+      try { localStorage.setItem(themeStorageKey, themeMode); } catch (error) { /* storage may be blocked */ }
+    }
+  };
+  try { themeMode = localStorage.getItem(themeStorageKey) || 'auto'; } catch (error) { themeMode = 'auto'; }
+  applyTheme(themeMode);
+  themeChoice?.addEventListener('change', () => applyTheme(themeChoice.value, true));
+  const followSystemTheme = () => { if (themeMode === 'auto') applyTheme('auto'); };
+  if (systemTheme.addEventListener) systemTheme.addEventListener('change', followSystemTheme);
+  else systemTheme.addListener(followSystemTheme);
+  window.addEventListener('storage', event => {
+    if (event.key === themeStorageKey) applyTheme(event.newValue || 'auto');
+  });
 
   const bookmarkSite = document.querySelector('#bookmark-site');
   const bookmarkKey = 'beshenas-homepage-bookmarked';

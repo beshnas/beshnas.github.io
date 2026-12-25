@@ -6,10 +6,17 @@
   <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.name }}</title>
   <meta name="description" content="{{ page.description | default: 'بشناس؛ راهنمای شفاف و زنده برای کشف کسب‌وکارهای محلی.' | escape }}">
   <meta name="theme-color" content="#10233f">
+  <script>(()=>{try{let mode=localStorage.getItem('beshnas-theme-choice');if(!['auto','light','dark'].includes(mode))mode='auto';const dark=mode==='dark'||(mode==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.themeMode=mode;document.documentElement.dataset.theme=dark?'dark':'light'}catch{document.documentElement.dataset.themeMode='auto';document.documentElement.dataset.theme='light'}})();</script>
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   {% seo %}
 </head>
 <body>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M6VL69GB"></script>
   <header class="site-header">
     <div class="shell nav-wrap">
       <a class="brand" href="{{ '/' | relative_url }}" aria-label="صفحه اصلی بشناس">
@@ -18,9 +25,12 @@
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">منو</button>
       <nav id="main-nav" class="nav-links" aria-label="ناوبری اصلی">
+        <div class="nav-category"><button class="nav-category-toggle" type="button" aria-expanded="false" aria-controls="category-nav-list">دسته‌بندی کسب‌وکارها <span aria-hidden="true">⌄</span></button><div id="category-nav-list" class="nav-category-list" hidden>{% for category in site.data.business_categories %}<a href="{{ '/' | relative_url }}?category={{ category | url_encode }}#discover">{{ category }}</a>{% endfor %}</div></div>
         <a href="{{ '/' | relative_url }}">کشف کسب‌وکارها</a>
         <a href="{{ '/submit/' | relative_url }}">ثبت کسب‌وکار</a>
-        <a href="{{ site.github.repository_url | default: 'https://github.com/shahabsystem/Beshenas' }}/issues" target="_blank" rel="noopener">جامعه در GitHub ↗</a>
+        <a href="{{ '/about/' | relative_url }}">هدف و روش کار</a>
+        <a href="{{ site.repository_url }}/issues" target="_blank" rel="noopener">جامعه در GitHub ↗</a>
+        <div class="theme-control"><label for="theme-choice">پوسته</label><select id="theme-choice" aria-label="انتخاب پوسته"><option value="auto">خودکار با دستگاه</option><option value="light">روشن</option><option value="dark">تیره</option></select></div>
       </nav>
     </div>
   </header>
@@ -32,7 +42,7 @@
   <footer class="site-footer">
     <div class="shell footer-grid">
       <div><strong>بشناس</strong><p>انتخاب بهتر، با شناخت بیشتر.</p></div>
-      <div><span>متن‌باز و جامعه‌محور</span><span>امتیازها هر پنج‌شنبه تازه می‌شوند</span><a class="footer-contact" href="https://cruz.ir/" target="_blank" rel="noopener">کارت ویزیت و راه ارتباطی: cruz.ir ↗</a></div>
+      <div><span>متن‌باز و جامعه‌محور</span><span>امتیازها هر پنج‌شنبه تازه می‌شوند</span><a href="{{ '/about/' | relative_url }}">هدف و روش بررسی در بشناس</a><a class="footer-contact" href="https://cruz.ir/" target="_blank" rel="noopener">کارت ویزیت و راه ارتباطی: cruz.ir ↗</a><a class="moderation-link" href="{{ site.moderation_admin_url | escape }}" target="_blank" rel="noopener">پنل مدیریت گزارش‌ها ↗</a></div>
     </div>
     <div class="shell"><p class="footer-disclaimer">توضیح دربارهٔ نظرها و امتیازها: نظرها و تجربه‌های درج‌شده، دیدگاه کاربران هستند. بشناس صحت آن‌ها را مستقلاً تأیید یا رد نمی‌کند و این مطالب لزوماً دیدگاه بشناس نیستند. امتیازهای دوره‌ای هر کسب‌وکار بر اساس رأی‌های کاربران محاسبه می‌شود؛ امتیازهای منابع بیرونی نیز با ذکر منبع نمایش داده می‌شوند. برای تصمیم‌گیری، اطلاعات را با منابع مستقل بررسی کنید.</p></div>
   </footer>
