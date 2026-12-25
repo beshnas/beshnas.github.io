@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   prepare:
-    if: contains(github.event.issue.labels.*.name, 'ثبت کسب‌وکار')
+    if: contains(github.event.issue.labels.*.name, 'ثبت کسب‌وکار') || startsWith(github.event.issue.title, '[کسب‌وکار]')
     runs-on: ubuntu-latest
     steps:
       - name: Parse submission fields
