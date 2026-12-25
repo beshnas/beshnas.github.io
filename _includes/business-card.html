@@ -1,0 +1,30 @@
+{% assign card_business = include.business %}
+{% assign card_positive = site.data.weekly_votes.positive | where: 'slug', card_business.business_slug | first %}
+{% assign card_negative = site.data.weekly_votes.negative | where: 'slug', card_business.business_slug | first %}
+{% assign card_issue = card_business.issue_number | default: site.data.issue_numbers[card_business.business_slug] %}
+<article class="business-card {{ include.extra_class | escape }}">
+  <div class="card-image">
+    <a class="card-image-link" href="{{ card_business.url | relative_url }}" aria-label="مشاهدهٔ {{ card_business.title | escape }}">
+      <img src="{{ card_business.image | default: '/assets/placeholder-business.svg' | relative_url }}" alt="تصویر {{ card_business.title | escape }}، {{ card_business.category | escape }}" loading="lazy">
+    </a>
+    {% if include.latest %}<span class="latest-tag">تازه‌ثبت‌شده</span>{% endif %}
+    {% if include.rank %}<span class="rank-number">{{ include.rank }}</span>{% endif %}
+    <div class="quick-rating" aria-label="رأی‌های این هفتهٔ {{ card_business.title | escape }}">
+      <span class="quick-rating-label">این هفته</span>
+      <div class="quick-rating-counts">
+        <span class="positive" aria-label="{{ card_positive.score | default: 0 }} رأی مثبت"><b dir="ltr">+{{ card_positive.score | default: 0 }}</b></span>
+        <span class="negative" aria-label="{{ card_negative.score | default: 0 }} رأی منفی"><b dir="ltr">−{{ card_negative.score | default: 0 }}</b></span>
+      </div>
+      {% if card_issue %}
+      <a class="quick-vote quick-vote-positive" href="{{ site.repository_url }}/issues/{{ card_issue }}" target="_blank" rel="noopener" aria-label="ثبت رأی مثبت برای {{ card_business.title | escape }} در GitHub" title="ثبت رأی مثبت با Reaction در GitHub">رأی +</a>
+      <a class="quick-vote quick-vote-negative" href="{{ site.repository_url }}/issues/{{ card_issue }}" target="_blank" rel="noopener" aria-label="ثبت رأی منفی برای {{ card_business.title | escape }} در GitHub" title="ثبت رأی منفی با Reaction در GitHub">رأی −</a>
+      {% else %}<span class="rating-pending">رأی‌دهی غیرفعال</span>{% endif %}
+    </div>
+  </div>
+  <a class="card-copy" href="{{ card_business.url | relative_url }}">
+    <span class="eyebrow">{{ card_business.category }}</span>
+    <h3>{{ card_business.title }}</h3>
+    <p>{{ card_business.address }}</p>
+    <span class="read-more">مشاهده جزئیات <b>←</b></span>
+  </a>
+</article>

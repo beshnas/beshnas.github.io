@@ -71,3 +71,20 @@ html,body,button,input,textarea,select{font-family:'Vazir',Tahoma,'Segoe UI',san
 .overall-votes strong{width:100%;font-size:11px}
 .overall-votes span{font-weight:900}
 @media(max-width:540px){.overall-votes{gap:8px 14px}.overall-votes span{font-size:10px}}
+
+/* Shared image voting for latest, weekly leaders and directory results. */
+.business-card>.card-image,.directory-card>.directory-image{position:relative;padding:0;isolation:isolate}
+.card-image-link,.card-copy{display:block}
+.card-copy{padding:18px}
+.card-image-link:focus-visible,.card-copy:focus-visible{outline:3px solid var(--lime);outline-offset:-3px}
+.card-image>.quick-rating,.directory-image>.quick-rating{top:auto;bottom:10px;right:10px;left:10px;max-width:none;gap:7px;justify-content:space-between;flex-wrap:wrap;padding:7px 9px;z-index:3;background:rgba(16,35,63,.94);backdrop-filter:blur(8px)}
+.quick-rating .quick-rating-label{font-size:10px;color:#fff;white-space:nowrap;margin:0}
+.quick-rating .quick-rating-counts{gap:8px;margin:0;flex:1;justify-content:center}
+.quick-rating .quick-rating-counts span{font-size:13px}
+.quick-rating .positive{color:#c6f087}
+.quick-rating .negative{color:#ffc1ae}
+.quick-rating .quick-vote{display:flex;align-items:center;justify-content:center;min-width:54px;min-height:44px;height:auto;padding:8px 10px;font-size:11px;line-height:1.5;white-space:nowrap}
+.quick-rating .quick-vote-negative{color:#10233f}
+.quick-vote:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:540px){.card-image>.quick-rating,.directory-image>.quick-rating{right:8px;left:8px;bottom:8px;gap:6px;padding:6px 8px}.quick-rating .quick-vote{min-width:54px;min-height:44px}.quick-rating .quick-rating-counts span{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.business-card,.directory-card,.quick-vote{transition:none}.business-card:hover,.directory-card:hover,.quick-vote:hover{transform:none}}
