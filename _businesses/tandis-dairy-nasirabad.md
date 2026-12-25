@@ -1,7 +1,7 @@
 ---
 layout: business
 title: "لبنیات و بستنی تندیس"
-issue_number: 56
+issue_number: 59
 business_slug: "tandis-dairy-nasirabad"
 city: "نصیرآباد"
 district: "شهرستان رباط‌کریم"

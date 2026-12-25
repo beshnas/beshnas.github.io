@@ -1,7 +1,7 @@
 ---
 layout: business
 title: "مبلمان تراست سیت"
-issue_number: 53
+issue_number: 62
 business_slug: "trustseat-nasirabad"
 city: "نصیرآباد"
 district: "شهرستان رباط‌کریم"

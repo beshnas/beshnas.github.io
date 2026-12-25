@@ -1,7 +1,7 @@
 ---
 layout: business
 title: "کافه‌رستوران بُناک"
-issue_number: 28
+issue_number: 5
 business_slug: "bonak-cafe"
 city: "تهران"
 district: "منطقه ۷"

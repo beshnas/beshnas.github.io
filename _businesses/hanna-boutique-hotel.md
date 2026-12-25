@@ -1,7 +1,7 @@
 ---
 layout: business
 title: "هتل بوتیک هانا"
-issue_number: 8
+issue_number: 18
 business_slug: "hanna-boutique-hotel"
 city: "تهران"
 category: "اقامت و مهمان‌نوازی"

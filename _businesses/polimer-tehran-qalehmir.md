@@ -1,7 +1,7 @@
 ---
 layout: business
 title: "پلیمر تهران"
-issue_number: 38
+issue_number: 40
 business_slug: "polimer-tehran-qalehmir"
 city: "قلعه‌میر"
 district: "شهرستان رباط‌کریم"

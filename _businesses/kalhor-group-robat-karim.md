@@ -1,6 +1,7 @@
 ---
 layout: business
 title: "گروه خودرویی کلهر منفرد"
+issue_number: 21
 business_slug: "kalhor-group-robat-karim"
 city: "رباط‌کریم"
 category: "خودرو و نمایشگاه خودرو"

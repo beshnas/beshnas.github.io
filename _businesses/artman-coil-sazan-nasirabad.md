@@ -1,7 +1,7 @@
 ---
 layout: business
 title: "آرتمن؛ کویل‌سازان آریا"
-issue_number: 59
+issue_number: 4
 business_slug: "artman-coil-sazan-nasirabad"
 city: "نصیرآباد"
 district: "شهرستان رباط‌کریم"

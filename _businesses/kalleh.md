@@ -1,7 +1,7 @@
 ---
 layout: business
 title: "شرکت لبنیات کاله"
-issue_number: 10
+issue_number: 22
 business_slug: "kalleh"
 city: "تهران"
 category: "تولیدکننده مواد غذایی و لبنیات"

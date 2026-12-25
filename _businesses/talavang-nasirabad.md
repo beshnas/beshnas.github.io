@@ -1,7 +1,7 @@
 ---
 layout: business
 title: "شرکت صنایع تخم‌مرغ تلاونگ"
-issue_number: 54
+issue_number: 58
 business_slug: "talavang-nasirabad"
 city: "نصیرآباد"
 district: "شهرستان رباط‌کریم"

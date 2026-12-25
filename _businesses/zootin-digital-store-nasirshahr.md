@@ -1,6 +1,7 @@
 ---
 layout: business
 title: "فروشگاه زوتین"
+issue_number: 65
 business_slug: "zootin-digital-store-nasirshahr"
 city: "نصیرشهر"
 category: "فروشگاه کالای دیجیتال"

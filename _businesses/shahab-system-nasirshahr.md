@@ -1,7 +1,7 @@
 ---
 layout: business
 title: "فروشگاه شهاب سیستم نصیرشهر"
-issue_number: 21
+issue_number: 52
 business_slug: "shahab-system-nasirshahr"
 city: "نصیرشهر"
 category: "خدمات و فروشگاه رایانه"

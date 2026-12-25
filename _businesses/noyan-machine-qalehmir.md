@@ -1,7 +1,7 @@
 ---
 layout: business
 title: "شرکت نویان ماشین"
-issue_number: 39
+issue_number: 34
 business_slug: "noyan-machine-qalehmir"
 city: "قلعه‌میر"
 district: "شهرستان رباط‌کریم"

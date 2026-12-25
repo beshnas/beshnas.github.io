@@ -1,7 +1,7 @@
 ---
 layout: business
 title: "شرکت آرتا کیان السا؛ السامبل"
-issue_number: 41
+issue_number: 13
 business_slug: "elsamobl-qalehmir"
 city: "قلعه‌میر"
 district: "شهرستان رباط‌کریم"

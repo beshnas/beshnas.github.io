@@ -1,7 +1,7 @@
 ---
 layout: business
 title: "موزه ملی ایران"
-issue_number: 15
+issue_number: 32
 business_slug: "national-museum-of-iran"
 city: "تهران"
 category: "موزه و میراث فرهنگی"

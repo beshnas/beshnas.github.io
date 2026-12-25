@@ -1,7 +1,7 @@
 ---
 layout: business
 title: "شرکت بسته‌بندی شادمهر"
-issue_number: 45
+issue_number: 51
 business_slug: "shadmehr-packaging-qalehmir"
 city: "قلعه‌میر"
 district: "شهرستان رباط‌کریم"

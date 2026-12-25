@@ -1,7 +1,7 @@
 ---
 layout: business
 title: "شرکت لبنیات میهن"
-issue_number: 12
+issue_number: 28
 business_slug: "mihan-dairy"
 city: "اسلامشهر"
 category: "گروه صنایع غذایی و لبنیات"

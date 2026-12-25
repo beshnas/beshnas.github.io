@@ -1,7 +1,7 @@
 ---
 layout: business
 title: "شرکت تسمه‌سازان بوستان"
-issue_number: 50
+issue_number: 60
 business_slug: "tasmesazan-boustan-nasirabad"
 city: "نصیرآباد"
 district: "شهرستان رباط‌کریم"

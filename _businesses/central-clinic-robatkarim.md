@@ -1,7 +1,7 @@
 ---
 layout: business
 title: "درمانگاه مرکزی رباط‌کریم"
-issue_number: 33
+issue_number: 11
 business_slug: "central-clinic-robatkarim"
 city: "رباط‌کریم"
 district: "شهرستان رباط‌کریم"

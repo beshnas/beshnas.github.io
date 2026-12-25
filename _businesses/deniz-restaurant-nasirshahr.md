@@ -1,7 +1,7 @@
 ---
 layout: business
 title: "رستوران دنیز"
-issue_number: 31
+issue_number: 12
 business_slug: "deniz-restaurant-nasirshahr"
 city: "نصیرشهر"
 district: "شهرستان رباط‌کریم"

@@ -1,7 +1,7 @@
 ---
 layout: business
 title: "پیشرو پلاستیک کیان"
-issue_number: 47
+issue_number: 39
 business_slug: "pishro-plastic-kian-qalehmir"
 city: "قلعه‌میر"
 district: "شهرستان رباط‌کریم"

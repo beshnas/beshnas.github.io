@@ -1,7 +1,7 @@
 ---
 layout: business
 title: "کارن چوب"
-issue_number: 40
+issue_number: 23
 business_slug: "karen-choob-qalehmir"
 city: "قلعه‌میر"
 district: "شهرستان رباط‌کریم"

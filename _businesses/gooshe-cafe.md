@@ -1,7 +1,7 @@
 ---
 layout: business
 title: "کافه گوشه"
-issue_number: 36
+issue_number: 16
 business_slug: "gooshe-cafe"
 city: "تهران"
 district: "منطقه ۷"

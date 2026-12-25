@@ -1,7 +1,7 @@
 ---
 layout: business
 title: "شهرکتاب دروس"
-issue_number: 27
+issue_number: 53
 business_slug: "shahrketab-darrous"
 city: "تهران"
 district: "منطقه ۳"

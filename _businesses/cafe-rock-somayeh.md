@@ -1,7 +1,7 @@
 ---
 layout: business
 title: "کافه راک شعبه سمیه"
-issue_number: 35
+issue_number: 7
 business_slug: "cafe-rock-somayeh"
 city: "تهران"
 district: "منطقه ۷"

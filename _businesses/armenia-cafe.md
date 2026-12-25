@@ -1,7 +1,7 @@
 ---
 layout: business
 title: "کافه آرمنیا"
-issue_number: 30
+issue_number: 3
 business_slug: "armenia-cafe"
 city: "تهران"
 district: "منطقه ۷"

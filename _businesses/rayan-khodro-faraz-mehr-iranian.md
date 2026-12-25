@@ -1,6 +1,7 @@
 ---
 layout: business
 title: "رایان خودرو فراز مهر ایرانیان"
+issue_number: 43
 business_slug: "rayan-khodro-faraz-mehr-iranian"
 city: "تهران"
 category: "نمایشگاه خودرو"

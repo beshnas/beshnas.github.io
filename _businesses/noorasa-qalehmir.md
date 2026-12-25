@@ -1,7 +1,7 @@
 ---
 layout: business
 title: "ایرسا گستر نورآسا"
-issue_number: 42
+issue_number: 33
 business_slug: "noorasa-qalehmir"
 city: "قلعه‌میر"
 district: "شهرستان رباط‌کریم"

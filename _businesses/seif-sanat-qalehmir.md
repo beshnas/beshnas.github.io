@@ -1,7 +1,7 @@
 ---
 layout: business
 title: "شرکت سیف صنعت"
-issue_number: 43
+issue_number: 49
 business_slug: "seif-sanat-qalehmir"
 city: "قلعه‌میر"
 district: "شهرستان رباط‌کریم"

@@ -1,7 +1,7 @@
 ---
 layout: business
 title: "رستوران معین‌درباری"
-issue_number: 14
+issue_number: 31
 business_slug: "moeindarbari-mashhad"
 city: "مشهد"
 category: "رستوران ایرانی و کباب"

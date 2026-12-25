@@ -1,7 +1,7 @@
 ---
 layout: business
 title: "کارخانه راک تهران"
-issue_number: 58
+issue_number: 42
 business_slug: "rak-tehran-nasirabad"
 city: "نصیرآباد"
 district: "شهرستان رباط‌کریم"

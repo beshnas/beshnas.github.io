@@ -1,7 +1,7 @@
 ---
 layout: business
 title: "گروه غذایی سومر"
-issue_number: 60
+issue_number: 56
 business_slug: "somer-food-group-nasirabad"
 city: "نصیرآباد"
 district: "شهرستان رباط‌کریم"

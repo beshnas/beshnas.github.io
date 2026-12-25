@@ -1,7 +1,7 @@
 ---
 layout: business
 title: "صنایع غذایی برادران ممی‌زاده"
-issue_number: 51
+issue_number: 26
 business_slug: "mamizadeh-food-nasirabad"
 city: "نصیرآباد"
 district: "شهرستان رباط‌کریم"

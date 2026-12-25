@@ -1,7 +1,7 @@
 ---
 layout: business
 title: "هتل شیراز"
-issue_number: 23
+issue_number: 55
 business_slug: "shiraz-hotel"
 city: "شیراز"
 category: "هتل"

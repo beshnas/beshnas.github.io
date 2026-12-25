@@ -1,7 +1,7 @@
 ---
 layout: business
 title: "رستوران کلبه چرن"
-issue_number: 34
+issue_number: 25
 business_slug: "kolbeh-chern-restaurant"
 city: "تهران"
 district: "منطقه ۷"

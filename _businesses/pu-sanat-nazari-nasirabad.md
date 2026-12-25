@@ -1,7 +1,7 @@
 ---
 layout: business
 title: "شرکت ماشین‌سازی پی‌یو صنعت نظری"
-issue_number: 61
+issue_number: 41
 business_slug: "pu-sanat-nazari-nasirabad"
 city: "نصیرآباد"
 district: "شهرستان رباط‌کریم"

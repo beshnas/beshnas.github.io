@@ -1,7 +1,7 @@
 ---
 layout: business
 title: "فروشگاه جانبو رباط‌کریم"
-issue_number: 5
+issue_number: 10
 business_slug: "canbo-robat-karim"
 city: "رباط‌کریم"
 category: "فروشگاه زنجیره‌ای"

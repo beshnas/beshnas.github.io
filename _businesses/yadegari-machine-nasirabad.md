@@ -1,7 +1,7 @@
 ---
 layout: business
 title: "ماشین‌سازی یادگاری"
-issue_number: 52
+issue_number: 64
 business_slug: "yadegari-machine-nasirabad"
 city: "نصیرآباد"
 district: "شهرستان رباط‌کریم"

@@ -1,7 +1,7 @@
 ---
 layout: business
 title: "بریانکده بهار"
-issue_number: 37
+issue_number: 6
 business_slug: "briyan-kadeh-bahar"
 city: "تهران"
 district: "منطقه ۷"

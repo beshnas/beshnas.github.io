@@ -1,7 +1,7 @@
 ---
 layout: business
 title: "کافه کهن"
-issue_number: 29
+issue_number: 24
 business_slug: "kohan-cafe"
 city: "تهران"
 district: "منطقه ۷"

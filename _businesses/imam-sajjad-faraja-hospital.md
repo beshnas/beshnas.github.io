@@ -1,7 +1,7 @@
 ---
 layout: business
 title: "بیمارستان امام سجاد(ع) فراجا"
-issue_number: 9
+issue_number: 19
 business_slug: "imam-sajjad-faraja-hospital"
 city: "تهران"
 category: "بیمارستان عمومی و دولتی"

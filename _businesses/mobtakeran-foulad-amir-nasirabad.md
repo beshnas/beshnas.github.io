@@ -1,7 +1,7 @@
 ---
 layout: business
 title: "مبتکران صنعت فولاد امیر"
-issue_number: 55
+issue_number: 30
 business_slug: "mobtakeran-foulad-amir-nasirabad"
 city: "نصیرآباد"
 district: "شهرستان رباط‌کریم"

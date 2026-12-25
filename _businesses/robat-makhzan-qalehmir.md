@@ -1,7 +1,7 @@
 ---
 layout: business
 title: "شرکت رباط مخزن (R.M.C)"
-issue_number: 44
+issue_number: 45
 business_slug: "robat-makhzan-qalehmir"
 city: "قلعه‌میر"
 district: "شهرستان رباط‌کریم"

@@ -1,7 +1,7 @@
 ---
 layout: business
 title: "شرکت روناک پروتئین"
-issue_number: 57
+issue_number: 47
 business_slug: "ronak-protein-nasirabad"
 city: "نصیرآباد"
 district: "شهرستان رباط‌کریم"

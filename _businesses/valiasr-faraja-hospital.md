@@ -1,7 +1,7 @@
 ---
 layout: business
 title: "بیمارستان ولیعصر(عج) فراجا"
-issue_number: 26
+issue_number: 63
 business_slug: "valiasr-faraja-hospital"
 city: "تهران"
 category: "بیمارستان عمومی"

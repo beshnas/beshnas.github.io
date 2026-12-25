@@ -1,7 +1,7 @@
 ---
 layout: business
 title: "شرکت سخت‌پوشش"
-issue_number: 62
+issue_number: 48
 business_slug: "sakhtpooshesh-nasirabad"
 city: "نصیرآباد"
 district: "شهرستان رباط‌کریم"

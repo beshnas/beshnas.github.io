@@ -1,7 +1,7 @@
 ---
 layout: business
 title: "رستوران پسران کریم"
-issue_number: 18
+issue_number: 38
 business_slug: "pesaran-karim-mashhad"
 city: "مشهد"
 category: "رستوران ایرانی"

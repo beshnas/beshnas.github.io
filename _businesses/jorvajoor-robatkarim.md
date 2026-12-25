@@ -1,7 +1,7 @@
 ---
 layout: business
 title: "فروشگاه جورواجور"
-issue_number: 32
+issue_number: 20
 business_slug: "jorvajoor-robatkarim"
 city: "رباط‌کریم"
 district: "شهرستان رباط‌کریم"

@@ -1,7 +1,7 @@
 ---
 layout: business
 title: "شرکت پاکیو مهر"
-issue_number: 49
+issue_number: 37
 business_slug: "pakio-mehr-nasirabad"
 city: "نصیرآباد"
 district: "شهرستان رباط‌کریم"

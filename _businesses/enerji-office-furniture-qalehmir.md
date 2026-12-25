@@ -1,7 +1,7 @@
 ---
 layout: business
 title: "انرژی، مبلمان و صندلی اداری"
-issue_number: 48
+issue_number: 14
 business_slug: "enerji-office-furniture-qalehmir"
 city: "قلعه‌میر"
 district: "شهرستان رباط‌کریم"

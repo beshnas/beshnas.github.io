@@ -1,7 +1,7 @@
 ---
 layout: business
 title: "موزه هنرهای معاصر تهران"
-issue_number: 25
+issue_number: 61
 business_slug: "tehran-museum-of-contemporary-art"
 city: "تهران"
 category: "موزه و هنر معاصر"

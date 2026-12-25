@@ -1,7 +1,7 @@
 ---
 layout: business
 title: "رستوران رازقی"
-issue_number: 19
+issue_number: 44
 business_slug: "razeghi-restaurant-rasht"
 city: "رشت"
 category: "رستوران گیلانی، ایرانی و بین‌المللی"

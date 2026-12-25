@@ -1,7 +1,7 @@
 ---
 layout: business
 title: "بیمارستان تخصصی و فوق‌تخصصی میلاد"
-issue_number: 13
+issue_number: 29
 business_slug: "milad-hospital"
 city: "تهران"
 category: "بیمارستان تخصصی و فوق‌تخصصی"
