@@ -20,7 +20,12 @@
   const escapeHtml = value => String(value ?? '').replace(/[&<>'"]/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[character]);
   const repositoryUrl = 'https://github.com/beshnas/beshnas.github.io';
   const cardMarkup = business => {
-    const issue = business.issue_number ? `<div class="quick-rating" aria-label="امتیازدهی سریع به ${escapeHtml(business.title)}"><span>رأی سریع</span><a class="quick-vote quick-vote-positive" href="${repositoryUrl}/issues/${encodeURIComponent(business.issue_number)}" target="_blank" rel="noopener" aria-label="رأی مثبت برای ${escapeHtml(business.title)}">+۱</a><a class="quick-vote quick-vote-negative" href="${repositoryUrl}/issues/${encodeURIComponent(business.issue_number)}" target="_blank" rel="noopener" aria-label="رأی منفی برای ${escapeHtml(business.title)}">−۱</a></div>` : '';
+    const positive = Number(business.positive_votes) || 0;
+    const negative = Number(business.negative_votes) || 0;
+    const voteLink = business.issue_number
+      ? `<a class="quick-vote quick-vote-positive" href="${repositoryUrl}/issues/${encodeURIComponent(business.issue_number)}" target="_blank" rel="noopener" aria-label="ثبت رأی مثبت برای ${escapeHtml(business.title)}">+۱</a><a class="quick-vote quick-vote-negative" href="${repositoryUrl}/issues/${encodeURIComponent(business.issue_number)}" target="_blank" rel="noopener" aria-label="ثبت رأی منفی برای ${escapeHtml(business.title)}">−۱</a>`
+      : '<span class="rating-pending">رأی‌دهی غیرفعال</span>';
+    const issue = `<div class="quick-rating" aria-label="${escapeHtml(business.title)}؛ ${positive} رأی مثبت و ${negative} رأی منفی"><div class="quick-rating-counts"><span class="positive">+${positive}</span><span class="negative">−${negative}</span></div>${voteLink}</div>`;
     return `<article class="directory-card"><a class="directory-card-main" href="${escapeHtml(business.url)}"><div class="directory-image"><img src="${escapeHtml(business.image)}" alt="تصویر ${escapeHtml(business.title)}، ${escapeHtml(business.category)}" loading="lazy"></div><div><span class="eyebrow">${escapeHtml(business.category)}</span><h3>${escapeHtml(business.title)}</h3><p>${escapeHtml(business.address)}</p><span class="read-more">مشاهده جزئیات <b>←</b></span></div></a>${issue}</article>`;
   };
   const loadBusinesses = async () => {

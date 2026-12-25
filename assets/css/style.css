@@ -48,3 +48,20 @@ html,body,button,input,textarea,select{font-family:'Vazir',Tahoma,'Segoe UI',san
 .footer-disclaimer{text-align:center;animation:footer-disclaimer-weight 8s ease-in-out infinite alternate}
 @keyframes footer-disclaimer-weight{from{font-weight:400}to{font-weight:700}}
 @media(prefers-reduced-motion:reduce){.footer-disclaimer{animation:none;font-weight:700}}
+
+/* Make weekly community scores and voting controls visible on image cards and detail pages. */
+.quick-rating{top:10px;right:10px;bottom:auto;display:flex;align-items:center;gap:5px;max-width:calc(100% - 20px);padding:6px 7px;border:1px solid rgba(255,255,255,.2)}
+.quick-rating-counts{display:flex;align-items:center;gap:5px;margin:0 2px}
+.quick-rating-counts span{font-size:11px;font-weight:900;white-space:nowrap}
+.rating-pending{font-size:9px;font-weight:800;color:#fff;white-space:nowrap;padding:3px 5px}
+.vote-card{gap:14px;flex-wrap:wrap}
+.vote-heading small{font-size:12px;font-weight:800}
+.vote-heading strong{direction:ltr;text-align:right}
+.vote-counts span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.vote-counts span b{font-size:20px}
+.vote-actions{display:flex;flex-wrap:wrap;gap:9px}
+.vote-action{display:inline-flex;align-items:center;justify-content:center;border-radius:10px;padding:11px 14px;font-size:12px;font-weight:900;background:#d8f36a;color:#10233f}
+.vote-action-negative{background:#ff8064;color:#fff}
+.vote-unavailable{border:1px dashed var(--line)}
+.vote-unavailable p{margin:0}
+@media(max-width:540px){.quick-rating{right:7px;top:7px;gap:3px;padding:5px}.quick-rating-counts{gap:3px}.quick-rating-counts span{font-size:10px}.rating-pending{font-size:8px}.vote-counts span b{font-size:18px}.vote-actions{width:100%}.vote-action{flex:1}}
