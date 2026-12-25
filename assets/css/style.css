@@ -30,3 +30,6 @@ html,body,button,input,textarea,select{font-family:'Vazir',Tahoma,'Segoe UI',san
 @media(max-width:540px){.bookmark-button{left:12px;bottom:108px;min-height:44px;padding:11px 14px;font-size:11px}}
 @media(prefers-reduced-motion:reduce){.bookmark-button{animation:none;transition:none}}
 .footer-disclaimer{margin:14px auto 0;padding-top:13px;border-top:1px solid var(--line);font-size:11px;line-height:1.9;color:var(--muted)}
+.footer-disclaimer{text-align:center;animation:footer-disclaimer-weight 8s ease-in-out infinite alternate}
+@keyframes footer-disclaimer-weight{from{font-weight:400}to{font-weight:700}}
+@media(prefers-reduced-motion:reduce){.footer-disclaimer{animation:none;font-weight:700}}
