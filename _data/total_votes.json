@@ -1,39 +1,39 @@
 {
-  "updated_at": "2026-12-25T18:36:15.529Z",
+  "updated_at": "2026-12-25T18:38:29.664Z",
   "positive": [
-    {
-      "slug": "armenia-cafe",
-      "issue_number": 30,
-      "score": 1
-    },
-    {
-      "slug": "bonak-cafe",
-      "issue_number": 28,
-      "score": 1
-    },
-    {
-      "slug": "briyan-kadeh-bahar",
-      "issue_number": 37,
-      "score": 1
-    },
-    {
-      "slug": "deniz-restaurant-nasirshahr",
-      "issue_number": 31,
-      "score": 1
-    },
-    {
-      "slug": "kohan-cafe",
-      "issue_number": 29,
-      "score": 1
-    },
     {
       "slug": "mahan-supermarket-azari",
       "issue_number": 87,
       "score": 1
     },
     {
+      "slug": "mihan-dairy",
+      "issue_number": 28,
+      "score": 1
+    },
+    {
+      "slug": "milad-hospital",
+      "issue_number": 29,
+      "score": 1
+    },
+    {
+      "slug": "mobtakeran-foulad-amir-nasirabad",
+      "issue_number": 30,
+      "score": 1
+    },
+    {
+      "slug": "moeindarbari-mashhad",
+      "issue_number": 31,
+      "score": 1
+    },
+    {
       "slug": "ofogh-kourosh-zare-chahardangeh",
       "issue_number": 84,
+      "score": 1
+    },
+    {
+      "slug": "pakio-mehr-nasirabad",
+      "issue_number": 37,
       "score": 1
     }
   ],
@@ -46,11 +46,6 @@
     {
       "slug": "mobilyat-modern-vahnabad",
       "issue_number": 68,
-      "score": 1
-    },
-    {
-      "slug": "shahab-system-nasirshahr",
-      "issue_number": 21,
       "score": 1
     },
     {

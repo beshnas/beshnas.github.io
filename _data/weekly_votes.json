@@ -2,44 +2,44 @@
   "period": "2026-12-24",
   "positive": [
     {
-      "slug": "armenia-cafe",
-      "issue_number": 30,
-      "score": 1,
-      "negative": 0
-    },
-    {
-      "slug": "bonak-cafe",
-      "issue_number": 28,
-      "score": 1,
-      "negative": 0
-    },
-    {
-      "slug": "briyan-kadeh-bahar",
-      "issue_number": 37,
-      "score": 1,
-      "negative": 0
-    },
-    {
-      "slug": "deniz-restaurant-nasirshahr",
-      "issue_number": 31,
-      "score": 1,
-      "negative": 0
-    },
-    {
-      "slug": "kohan-cafe",
-      "issue_number": 29,
-      "score": 1,
-      "negative": 0
-    },
-    {
       "slug": "mahan-supermarket-azari",
       "issue_number": 87,
       "score": 1,
       "negative": 0
     },
     {
+      "slug": "mihan-dairy",
+      "issue_number": 28,
+      "score": 1,
+      "negative": 0
+    },
+    {
+      "slug": "milad-hospital",
+      "issue_number": 29,
+      "score": 1,
+      "negative": 0
+    },
+    {
+      "slug": "mobtakeran-foulad-amir-nasirabad",
+      "issue_number": 30,
+      "score": 1,
+      "negative": 0
+    },
+    {
+      "slug": "moeindarbari-mashhad",
+      "issue_number": 31,
+      "score": 1,
+      "negative": 0
+    },
+    {
       "slug": "ofogh-kourosh-zare-chahardangeh",
       "issue_number": 84,
+      "score": 1,
+      "negative": 0
+    },
+    {
+      "slug": "pakio-mehr-nasirabad",
+      "issue_number": 37,
       "score": 1,
       "negative": 0
     }
@@ -53,11 +53,6 @@
     {
       "slug": "mobilyat-modern-vahnabad",
       "issue_number": 68,
-      "score": 1
-    },
-    {
-      "slug": "shahab-system-nasirshahr",
-      "issue_number": 21,
       "score": 1
     },
     {
