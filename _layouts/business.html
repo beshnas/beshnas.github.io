@@ -39,4 +39,23 @@ layout: default
   {% if content != "" %}<section class="review-card business-editorial">{{ content }}</section>{% endif %}
   <section class="map-card"><div><span class="eyebrow">موقعیت</span><h2>روی نقشه ببین</h2><p>{{ page.address }}</p></div>{% if page.latitude and page.longitude %}<iframe title="موقعیت {{ page.title }}" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox={{ page.longitude | minus: 0.04 }},{{ page.latitude | minus: 0.03 }},{{ page.longitude | plus: 0.04 }},{{ page.latitude | plus: 0.03 }}&layer=mapnik&marker={{ page.latitude }},{{ page.longitude }}"></iframe>{% else %}<div class="map-placeholder">مختصات این کسب‌وکار هنوز ثبت نشده است.</div>{% endif %}</section>
   <details class="report-panel"><summary class="report-trigger">گزارش مشکل دربارهٔ این صفحه</summary><form class="report-form" data-report-endpoint="{{ site.moderation_api_url | escape }}" data-slug="{{ page.business_slug | escape }}" data-title="{{ page.title | escape }}"><p>اگر اطلاعات این صفحه نیاز به بررسی دارد، دلیل را انتخاب کن. لطفاً اطلاعات شخصی یا محرمانه ننویس.</p><label for="report-reason">دلیل گزارش</label><select id="report-reason" name="reason" required><option value="">انتخاب کن</option><option>اطلاعات نادرست</option><option>محتوای نامناسب</option><option>کسب‌وکار دیگر فعال نیست</option><option>حقوقی یا حریم خصوصی</option><option>سایر</option></select><label for="report-details">توضیح تکمیلی (اختیاری)</label><textarea id="report-details" name="details" maxlength="1000" rows="4" placeholder="حداکثر ۱۰۰۰ نویسه"></textarea><button class="button button-dark" type="submit">ارسال گزارش</button><p class="report-status" role="status" aria-live="polite"></p></form></details>
+  {% if page.business_slug %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": {{ page.title | jsonify }},
+    "url": {{ page.url | absolute_url | jsonify }}{% if page.description %},
+    "description": {{ page.description | jsonify }}{% endif %}{% if page.address %},
+    "address": {{ page.address | jsonify }}{% endif %}{% if page.phone %},
+    "telephone": {{ page.phone | jsonify }}{% endif %}{% if page.image %},
+    "image": {{ page.image | absolute_url | jsonify }}{% endif %}{% if page.latitude and page.longitude %},
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": {{ page.latitude | plus: 0 | jsonify }},
+      "longitude": {{ page.longitude | plus: 0 | jsonify }}
+    }{% endif %}
+  }
+  </script>
+  {% endif %}
 </main>
