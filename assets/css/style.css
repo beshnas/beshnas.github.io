@@ -23,22 +23,9 @@ html,body{max-width:100%;overflow-x:hidden}.site-header{z-index:50}.nav-wrap{pos
 html,body,button,input,textarea,select{font-family:'Vazir',Tahoma,'Segoe UI',sans-serif}
 
 /* Floating bookmark reminder */
-.bookmark-button{position:fixed;left:18px;bottom:122px;z-index:60;isolation:isolate;min-height:48px;background:var(--ink);color:var(--lime);border-color:var(--ink);box-shadow:0 10px 25px rgba(16,35,63,.25);white-space:nowrap}
-.bookmark-button::before{content:"";position:absolute;inset:-7px;border:3px solid var(--ink);border-right-color:var(--coral);border-radius:19px;z-index:-1;pointer-events:none;animation:bookmark-ring 2.2s linear infinite}
-.bookmark-button::after{content:"";position:absolute;inset:-12px;border:1px solid rgba(16,35,63,.18);border-radius:23px;z-index:-2;pointer-events:none;animation:bookmark-pulse 1.8s ease-in-out infinite}
-.bookmark-button:hover{background:var(--ink-2);color:var(--lime);transform:translateY(-3px) scale(1.02)}
-.bookmark-button[aria-pressed="true"]{background:var(--lime);color:var(--ink);box-shadow:0 8px 20px rgba(16,35,63,.16)}
-.bookmark-button[aria-pressed="true"]::before{border-color:#47885b;animation-play-state:paused}
-.bookmark-button[aria-pressed="true"]::after{animation:none;opacity:.35}
-@keyframes bookmark-ring{to{transform:rotate(360deg)}}
-@keyframes bookmark-pulse{0%,100%{transform:scale(.96);opacity:.25}50%{transform:scale(1.04);opacity:.7}}
-@media(max-width:540px){.bookmark-button{left:12px;bottom:108px;min-height:44px;padding:11px 14px;font-size:11px}.bookmark-button::before{inset:-6px}}
-@media(prefers-reduced-motion:reduce){.bookmark-button::before,.bookmark-button::after{animation:none}.bookmark-button{transition:none}}
-
-
-/* Moving stroke follows the button shape instead of rotating a rectangle */
-.bookmark-button::before{inset:-5px;padding:2px;border:0;border-radius:20px;background:conic-gradient(from 0deg,transparent 0deg 245deg,var(--ink) 280deg,var(--coral) 320deg,transparent 355deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:bookmark-border 1.8s linear infinite}
-.bookmark-button::after{display:none}
-.bookmark-button[aria-pressed="true"]::before{background:#47885b;animation:none}
-@keyframes bookmark-border{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.bookmark-button::before{animation:none}}
+.bookmark-button{position:fixed;left:18px;bottom:122px;z-index:60;isolation:isolate;min-height:48px;background:var(--ink);color:var(--lime);border-color:var(--ink);box-shadow:0 10px 25px rgba(16,35,63,.25);white-space:nowrap;animation:bookmark-color-shift 8s ease-in-out infinite;transition:transform .2s ease,box-shadow .2s ease}
+.bookmark-button:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 13px 28px rgba(16,35,63,.28)}
+.bookmark-button[aria-pressed="true"]{background:var(--lime);color:var(--ink);box-shadow:0 8px 20px rgba(16,35,63,.16);animation:none}
+@keyframes bookmark-color-shift{0%,100%{background:var(--ink);color:var(--lime)}50%{background:#47885b;color:#fff}}
+@media(max-width:540px){.bookmark-button{left:12px;bottom:108px;min-height:44px;padding:11px 14px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.bookmark-button{animation:none;transition:none}}
