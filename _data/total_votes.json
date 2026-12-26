@@ -1,6 +1,11 @@
 {
-  "updated_at": "2026-12-25T18:38:29.664Z",
+  "updated_at": "2026-12-26T19:05:09.472Z",
   "positive": [
+    {
+      "slug": "shahab-system-nasirshahr",
+      "issue_number": 52,
+      "score": 2
+    },
     {
       "slug": "mahan-supermarket-azari",
       "issue_number": 87,
@@ -39,13 +44,13 @@
   ],
   "negative": [
     {
-      "slug": "kalhor-group-robat-karim",
-      "issue_number": 21,
-      "score": 1
-    },
-    {
       "slug": "mobilyat-modern-vahnabad",
       "issue_number": 68,
+      "score": 2
+    },
+    {
+      "slug": "kalhor-group-robat-karim",
+      "issue_number": 21,
       "score": 1
     },
     {

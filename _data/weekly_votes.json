@@ -2,6 +2,12 @@
   "period": "2026-12-24",
   "positive": [
     {
+      "slug": "shahab-system-nasirshahr",
+      "issue_number": 52,
+      "score": 2,
+      "negative": 0
+    },
+    {
       "slug": "mahan-supermarket-azari",
       "issue_number": 87,
       "score": 1,
@@ -46,13 +52,13 @@
   ],
   "negative": [
     {
-      "slug": "kalhor-group-robat-karim",
-      "issue_number": 21,
-      "score": 1
-    },
-    {
       "slug": "mobilyat-modern-vahnabad",
       "issue_number": 68,
+      "score": 2
+    },
+    {
+      "slug": "kalhor-group-robat-karim",
+      "issue_number": 21,
       "score": 1
     },
     {
