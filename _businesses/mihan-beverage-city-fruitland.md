@@ -11,8 +11,15 @@ review_source: "OpenStreetMap/GeoView و Mapcarta"
 review_url: "https://mapcarta.com/fa/W1242144980"
 review_link_label: "مشاهده موقعیت و اطلاعات مجموعه"
 review_observed_at: "2026-12-26"
-image_source: "تصویر تأییدنشده؛ فعلاً ثبت نشده"
-image_source_url: ""
+image_source: "تصویر بازدید از کارخانه منتشرشده در LinkedIn"
+image_source_url: "https://www.linkedin.com/posts/ali-ghafari-1b485012a_%D8%B4%D9%87%D8%B1-%D9%86%D9%88%D8%B4%DB%8C%D8%AF%D9%86%DB%8C-%D9%85%DB%8C%D9%87%D9%86-mihan-drink-land-activity-7055062931419336705-hEVx"
+latitude: "35.51348"
+longitude: "51.25898"
+image: "https://media.licdn.com/dms/image/v2/D4E22AQHOi-2jQQi7og/feedshare-shrink_800/feedshare-shrink_800/0/1682058078876?e=2147483647&t=pB_nEfJYsPMb14hF-0H2-upDtAP6VLMKJG5Jp7u9Wwk&v=beta"
+image_credit: "تصویر بازدید از کارخانه شهر نوشیدنی میهن؛ LinkedIn"
+image_credit_url: "https://www.linkedin.com/posts/ali-ghafari-1b485012a_%D8%B4%D9%87%D8%B1-%D9%86%D9%88%D8%B4%DB%8C%D8%AF%D9%86%DB%8C-%D9%85%DB%8C%D9%87%D9%86-mihan-drink-land-activity-7055062931419336705-hEVx"
+map_source: "OpenStreetMap / Mapcarta"
+map_source_url: "https://mapcarta.com/fa/W1242144980"
 ---
 ## درباره مجموعه
 
