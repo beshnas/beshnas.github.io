@@ -1,0 +1,35 @@
+---
+layout: business
+title: "بازار خلازیر تهران"
+issue_number: 106
+business_slug: "khalazir-bazaar-tehran"
+city: "تهران، منطقه ۱۹"
+category: "بازار و جمعه‌بازار کالاهای نو و دست‌دوم"
+phone: ""
+address: "تهران، محله شهید کاظمی، خیابان سهیل، خیابان خلازیل"
+description: "خلازیر یکی از بازارهای متنوع جنوب تهران برای کالاهای نو و دست‌دوم، ابزار، لوازم خانگی، پوشاک، لوازم الکترونیکی و اقلام پراکنده است. برای خرید مطمئن، اصالت و سلامت کالا، امکان تست و شرایط تعویض را پیش از پرداخت بررسی کنید."
+image: "https://static.neshanmap.ir/places/images/fd2/1280086_5045656_Thumbnail.jpeg"
+review_summary: "در صفحه بلد، بازار خلازیر (جمعه‌بازار) امتیاز ۴٫۳ از ۵ بر پایه ۱۹۵ رأی دارد. منابع درباره ساعت فعالیت همه روزها یکسان نیستند، اما جمعه‌ها را شلوغ‌ترین و پررونق‌ترین زمان معرفی می‌کنند."
+review_score: "۴٫۳ از ۵"
+review_count: "۱۹۵ رأی در بلد"
+review_source: "بلد؛ با تطبیق اطلاعات نشان و سفرمارکت"
+review_url: "https://balad.ir/p/%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1-%D8%AE%D9%84%D8%A7%D8%B2%DB%8C%D8%B1-(%D8%AC%D9%85%D8%B9%D9%87-%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1)-tehran-nei-shahid-kazemi_bazaar-2OwmO00U6FCGkz"
+review_observed_at: "2026-12-27"
+review_quotes:
+  - text: "عالی"
+    date: "حدود ۶ ماه پیش"
+  - text: "بازار خلازیر فقط روزهای جمعه هستش از شیر مرغ میفروشن تا ....."
+    date: "حدود ۷ ماه پیش"
+  - text: "عالی ترین بازار... برای کسایی هم که خیلی میپرسن فقط جمعه ها هستن دوستان ممنون میشم لایک کنی..."
+    date: "حدود ۸ ماه پیش"
+  - text: "من رفتم خلازیر پلی استیشن ۱خریدم 150 تومان کار هم میکرد اون کسی که خریدم دسته ی ps1 پنجاه تومان"
+    date: "حدود ۱۴ ماه پیش"
+  - text: "من کل روزکاسبیم اونجاست برید، حالشوببرید"
+    date: "حدود ۱۶ ماه پیش"
+source_images:
+  - "https://static.neshanmap.ir/places/images/fd2/1280086_5045656_Thumbnail.jpeg"
+  - "https://static.neshanmap.ir/places/images/fd2/1280086_5045658_Thumbnail.jpeg"
+  - "https://static.neshanmap.ir/places/images/fd2/1165615_4454337_Thumbnail.jpeg"
+  - "https://static.neshanmap.ir/places/images/fd2/994013_3675492_Thumbnail.jpeg"
+  - "https://static.neshanmap.ir/places/images/fd2/241522_572080_Thumbnail.jpeg"
+---
